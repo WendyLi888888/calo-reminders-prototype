@@ -1022,7 +1022,7 @@
           <div class="nav-pills">
             <button class="nav-pill" data-top="home" onclick="switchTopView('home')">Home</button>
             <button class="nav-pill" data-top="calendar" onclick="switchTopView('calendar')">Calendar</button>
-            <button class="nav-pill active" data-top="reminders" onclick="switchTopView('reminders')">Reminders</button>
+            <button class="nav-pill active" data-top="reminders" onclick="switchTopView('reminders')">Routines</button>
             <button class="nav-pill" data-top="lists" onclick="switchTopView('lists')">Lists</button>
           </div>
         </nav>
@@ -1063,16 +1063,16 @@
   <!-- ===== RIGHT: PRESENTATION & SCENARIO PANEL ===== -->
   <aside class="side-panel">
     <div class="panel-box">
-      <div class="panel-eyebrow">Calo App Design System · Prototype</div>
-      <h1 class="panel-h1">Reminders &amp; Scheduled Tasks</h1>
+      <div class="panel-eyebrow">Calo App Design System · Scheme A</div>
+      <h1 class="panel-h1">Routines（Reminders + Calo Tasks）</h1>
       <p class="panel-desc">
-        严格遵循 Calo App 规范（<code>#F5F5F5</code> 画布、独立 <code>16px</code> 白卡、品牌橙下划线 Tab、重叠成员头像、小圆角标签、右下角橙色 <code>+</code> FAB 与底部 <code>Tap to talk</code> 栏）。点击下方场景可一键演示：
+        采用<strong>方案 A</strong> 精简头部层级：顶栏用上位词 <strong>Routines</strong> 统领，删去多余重复大标题（对齐 <code>Quests</code> 页面规范），下方直接接品牌橙下划线双 Tab：<strong>Reminders</strong>（提醒我）与 <strong>Calo Tasks</strong>（Calo 替我自动执行）。
       </p>
 
       <div class="sc-list">
         <button class="sc-btn active" id="sc-dec19" onclick="applyScenario('dec19')">
           <div>
-            <div class="sc-t">📅 场景 1：今天 Dec 19（默认排序）</div>
+            <div class="sc-t">📅 场景 1：模拟今天 Dec 19（默认排序）</div>
             <div class="sc-s">「每月 20 号交房租」在明天，自然排在「30 号预约医院」之前</div>
           </div>
           <span class="sc-tag">Dec 19</span>
@@ -1080,15 +1080,15 @@
 
         <button class="sc-btn" id="sc-dec21-paid" onclick="applyScenario('dec21_paid')">
           <div>
-            <div class="sc-t">✓ 场景 2：后天 Dec 21 · 房租已交完</div>
-            <div class="sc-s">交房租滚至 <strong>Jan 20 · Monthly</strong> 退后，30 号预约医院顺位顶上</div>
+            <div class="sc-t">✓ 场景 2：模拟后天 Dec 21 · 房租已交完</div>
+            <div class="sc-s">交房租滚至 <strong>Jan 20 · monthly</strong> 退后，30 号预约医院顺位顶上</div>
           </div>
           <span class="sc-tag">已滚动</span>
         </button>
 
         <button class="sc-btn" id="sc-dec21-overdue" onclick="applyScenario('dec21_overdue')">
           <div>
-            <div class="sc-t">! 场景 3：后天 Dec 21 · 房租忘了交</div>
+            <div class="sc-t">! 场景 3：模拟后天 Dec 21 · 房租忘了交</div>
             <div class="sc-s">交房租标红置顶 <strong>Overdue</strong>；点击左侧 <code>○</code> 勾选后即刻滚入下月</div>
           </div>
           <span class="sc-tag">逾期置顶</span>
@@ -1096,10 +1096,10 @@
 
         <button class="sc-btn" id="sc-tasks" onclick="applyScenario('tasks')">
           <div>
-            <div class="sc-t">🤖 场景 4：Tasks（AI 定时任务）Tab</div>
-            <div class="sc-s">位置固定不乱跳，橙色开关 + 上次执行状态，点击查看历史运行时间线</div>
+            <div class="sc-t">🤖 场景 4：Calo Tasks（Calo 定时任务）Tab</div>
+            <div class="sc-s">明确归属 Calo 自动执行，位置固定不乱跳，橙色开关 + 上次运行记录</div>
           </div>
-          <span class="sc-tag">Tasks</span>
+          <span class="sc-tag">Calo Tasks</span>
         </button>
 
         <button class="sc-btn" id="sc-calendar" onclick="applyScenario('calendar')">
@@ -1113,23 +1113,23 @@
     </div>
 
     <div class="panel-box">
-      <div class="panel-eyebrow">Design System &amp; UX Highlights</div>
+      <div class="eyebrow panel-eyebrow">Design System &amp; Naming Rationale</div>
       <div class="spec-list">
         <div class="spec-row">
           <div class="spec-num">1</div>
-          <div><strong>100% 沿用 Calo App 视觉语法</strong>：独立白卡列表（对齐 <code>To-Do List Detail</code>）、橙色下划线双 Tab（对齐 <code>Quests</code>）、小圆角 <code>6px</code> 只读标签（<code>monthly</code> / <code>daily</code>）、重叠彩色成员头像与右下角橙色 <code>+</code> 悬浮球。</div>
+          <div><strong>消除三层标题重复</strong>：参照 <code>Quests → To Do | Wishes</code>，删掉页面内重复大标题与日期标签，顶栏 <code>Routines</code> 下来直接落到橙色下划线双 Tab，空间立刻清爽。</div>
         </div>
         <div class="spec-row">
           <div class="spec-num">2</div>
-          <div><strong>独立列表主管理 + 日历轻投影</strong>：日常在 <code>Reminders</code> 集中管理与删改，日历页仅在当日上方轻投影带时间的提醒，绝不污染彩色日程块。</div>
+          <div><strong>精准区分主体归属</strong>：顶栏用 <strong>Routines</strong> 覆盖全部按时间触发的事项；子 Tab 用 <strong>Reminders</strong>（提醒人做）vs <strong>Calo Tasks</strong>（对齐 <code>Calo Watching</code> / <code>Calo will:</code> 品牌语法，明确是 Calo 替用户自动执行）。</div>
         </div>
         <div class="spec-row">
           <div class="spec-num">3</div>
-          <div><strong>时间分桶 + 循环固定筛选</strong>：默认 <code>Overdue → Today → This Month → Later</code> 防漏事；点顶部 <code>Repeating</code> 可像闹钟一样固定位置集中管循环提醒。</div>
+          <div><strong>时间分桶 + 循环固定筛选</strong>：默认 <code>Overdue → Today → This Month → Next Month</code> 防漏事；点顶部 <code>Repeating</code> 可固定位置集中管理循环项。</div>
         </div>
         <div class="spec-row">
           <div class="spec-num">4</div>
-          <div><strong>家庭多人提醒闭环</strong>：右上角重叠成员头像一眼分辨提醒对象，点卡片可改提醒成员、查看触达设备与完成规则（任一人完成 / 指定人完成）。</div>
+          <div><strong>家庭多人提醒 + 日历轻投影</strong>：右上角重叠成员头像清晰标识提醒对象，点卡片可多选成员与看完成规则；切到 <code>Calendar</code> 仅轻投影当日提醒。</div>
         </div>
       </div>
     </div>
@@ -1345,7 +1345,7 @@
     } else if (sc === 'tasks') {
       state.topView = 'reminders';
       state.activeTab = 'tasks';
-      showToast('🤖 Tasks Tab：Calo 定时任务，独立开关与运行记录');
+      showToast('🤖 Calo Tasks：Calo 自动执行的定时任务，独立开关与运行记录');
     } else if (sc === 'calendar') {
       state.topView = 'calendar';
       state.calSelectedDay = state.simDay;
@@ -1519,10 +1519,6 @@
 
   function renderTasksTab() {
     return `
-      <div class="sec-head" style="margin-top:2px;">
-        <div class="sec-title">Calo Automations</div>
-        <span class="sec-sub">Fixed order</span>
-      </div>
       <div class="card-stack">
         ${state.tasks.map(t => `
           <div class="task-card ${t.enabled ? '' : 'paused'}" onclick="openTaskSheet('${t.id}')">
@@ -1668,18 +1664,13 @@
     const taskCount = state.tasks.filter(t => t.enabled).length;
 
     body.innerHTML = `
-      <div class="calo-page-bar">
-        <div class="calo-h1">Reminders</div>
-        <span class="calo-tag" style="background:var(--n400);color:var(--n700);">Today · Dec ${state.simDay}</span>
-      </div>
-
-      <div class="underline-tabs">
+      <div class="underline-tabs" style="margin-top:2px;">
         <button class="u-tab ${state.activeTab === 'reminders' ? 'active' : ''}" onclick="switchTab('reminders')">
           <span>Reminders</span>
           <span class="u-count">${remCount}</span>
         </button>
         <button class="u-tab ${state.activeTab === 'tasks' ? 'active' : ''}" onclick="switchTab('tasks')">
-          <span>Tasks</span>
+          <span>Calo Tasks</span>
           <span class="u-count">${taskCount}</span>
         </button>
       </div>
@@ -1819,7 +1810,7 @@
         <button class="sheet-close" onclick="closeSheet()">✕</button>
       </div>
       <div style="font-size:14px;color:var(--n600);line-height:20px;margin-bottom:14px;">
-        对着 Calo 说话后，系统自动判断归类到 <strong>Reminders（人做）</strong> 或 <strong>Tasks（Calo 自动做）</strong>：
+        对着 Calo 说话后，系统自动判断归类到 <strong>Reminders（提醒人做）</strong> 或 <strong>Calo Tasks（Calo 自动做）</strong>：
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;">
         <button class="sc-btn" onclick="quickAdd('family_rem')">
@@ -1832,7 +1823,7 @@
         <button class="sc-btn" onclick="quickAdd('ai_task')">
           <div>
             <div class="sc-t">🎙 “Summarize Emma’s school emails every Monday 8 AM”</div>
-            <div class="sc-s">归入 Tasks · 自动开启周期运行开关</div>
+            <div class="sc-s">归入 Calo Tasks · 自动开启周期运行开关</div>
           </div>
           <span class="sc-tag">+ Add</span>
         </button>
@@ -1882,7 +1873,7 @@
       });
       syncNav();
       render();
-      showToast('🤖 Added to Tasks (Calo Automations)');
+      showToast('🤖 Added to Calo Tasks');
     }
   }
 
