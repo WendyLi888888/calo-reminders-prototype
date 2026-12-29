@@ -3,14 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Calo · Reminders & Scheduled Tasks 交互原型</title>
+<title>Calo App · Reminders &amp; Scheduled Tasks 原型（Calo 设计规范版）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
+  /* ===== CALO APP OFFICIAL DESIGN TOKENS (GhObod2Yga6F1CTPeCsvao) ===== */
   :root {
     --brand: #F5701E;
-    --brand-soft: rgba(245, 112, 30, 0.12);
+    --brand-tint: rgba(245, 112, 30, 0.12);
+    --aux: #FFDD8F;
     --n900: #000000;
     --n800: #262626;
     --n700: #565656;
@@ -20,14 +22,21 @@
     --n300: #F5F5F5;
     --n200: #FFFFFF;
     --success: #2DA039;
-    --success-soft: rgba(45, 160, 57, 0.12);
+    --success-tint: rgba(45, 160, 57, 0.12);
     --warning: #FC9815;
-    --warning-soft: rgba(252, 152, 21, 0.13);
+    --warning-tint: rgba(252, 152, 21, 0.12);
     --error: #FF462A;
-    --error-soft: rgba(255, 70, 42, 0.11);
+    --error-tint: rgba(255, 70, 42, 0.11);
 
-    --font-serif: 'Fraunces', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+    /* Member pastel fills (exact Calo Calendar/Quests palette) */
+    --m-alex-bg: #FFDD8F;   --m-alex-fg: #42371B;   --m-alex-card: #F8ECC6;
+    --m-emma-bg: #B8DCFF;   --m-emma-fg: #143656;   --m-emma-card: #DCEBFF;
+    --m-sarah-bg: #F7D0E8;  --m-sarah-fg: #4A1537;  --m-sarah-card: #F8E0EE;
+    --m-david-bg: #A9E997;  --m-david-fg: #0A2B00;  --m-david-card: #DFF5D8;
+    --m-ryan-bg: #C0C5FF;   --m-ryan-fg: #00092E;
+
+    --font-serif: 'Fraunces', Georgia, serif; /* Mirrors Recoleta SemiBold */
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; /* Mirrors Alan Sans / Haffer */
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -35,7 +44,7 @@
 
   body {
     font-family: var(--font-sans);
-    background: radial-gradient(circle at 20% 10%, #FBF8F4 0%, #EFECE7 100%);
+    background: #ECEAE6;
     color: var(--n800);
     min-height: 100vh;
     display: flex;
@@ -53,7 +62,7 @@
     justify-content: center;
   }
 
-  /* ===== PHONE SHELL (390x844 iPhone Viewport) ===== */
+  /* ===== PHONE FRAME (Exact 390 x 844 Calo App Viewport) ===== */
   .phone-stage {
     position: sticky;
     top: 24px;
@@ -62,12 +71,9 @@
   .phone-bezel {
     width: 414px;
     padding: 12px;
-    background: #1C1B1A;
+    background: #1A1A1A;
     border-radius: 54px;
-    box-shadow:
-      0 30px 70px rgba(24, 21, 18, 0.18),
-      0 4px 14px rgba(24, 21, 18, 0.10),
-      inset 0 0 0 1.5px rgba(255, 255, 255, 0.12);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.08);
   }
   .phone-screen {
     width: 390px;
@@ -80,7 +86,7 @@
     flex-direction: column;
   }
 
-  /* Status Bar */
+  /* iOS Status Bar (Exact 9:41 look from Calo Figma) */
   .ios-status {
     height: 50px;
     padding: 14px 24px 0;
@@ -88,20 +94,9 @@
     align-items: center;
     justify-content: space-between;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--n900);
     flex-shrink: 0;
-    position: relative;
-  }
-  .dynamic-island {
-    position: absolute;
-    left: 50%;
-    top: 11px;
-    transform: translateX(-50%);
-    width: 112px;
-    height: 31px;
-    background: #0D0D0D;
-    border-radius: 99px;
   }
   .status-icons {
     display: flex;
@@ -109,9 +104,9 @@
     gap: 6px;
   }
 
-  /* Calo Top Nav (Matches Figma GhObod2Yga6F1CTPeCsvao) */
+  /* Calo Top Navigation Bar (Exact 56px height, 40px A avatar, pill tabs) */
   .calo-top-nav {
-    height: 52px;
+    height: 56px;
     padding: 0 16px;
     display: flex;
     align-items: center;
@@ -119,13 +114,13 @@
     flex-shrink: 0;
   }
   .nav-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 99px;
-    background: #FFDD8F;
-    color: #42371B;
-    font-weight: 700;
-    font-size: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: var(--m-alex-bg);
+    color: var(--m-alex-fg);
+    font-weight: 600;
+    font-size: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -141,226 +136,247 @@
   .nav-pills::-webkit-scrollbar { display: none; }
   .nav-pill {
     border: none;
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.45);
     color: var(--n700);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 500;
     height: 32px;
     padding: 0 12px;
-    border-radius: 999px;
+    border-radius: 24px;
     cursor: pointer;
-    transition: all 0.2s var(--ease);
     white-space: nowrap;
+    transition: all 0.2s var(--ease);
   }
-  .nav-pill:hover { background: rgba(255, 255, 255, 0.85); }
   .nav-pill.active {
     background: var(--n200);
     color: var(--n900);
     font-weight: 600;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
   }
 
   /* Main Scrollable Body */
   .phone-body {
     flex: 1;
     overflow-y: auto;
-    padding: 6px 16px 104px;
+    padding: 4px 16px 140px;
     scrollbar-width: none;
   }
   .phone-body::-webkit-scrollbar { display: none; }
 
-  /* Date Context Pill Banner (subtle simulation indicator) */
-  .sim-date-bar {
+  /* Calo Page Header Row (Matches Calendar / To-Do Detail) */
+  .calo-page-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 10px;
-    padding: 0 2px;
+    margin: 4px 0 12px;
+    min-height: 36px;
   }
-  .page-heading {
+  .calo-h1 {
     font-family: var(--font-serif);
-    font-size: 26px;
-    font-weight: 700;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
     color: var(--n800);
-    letter-spacing: -0.02em;
-  }
-  .heading-right {
+    letter-spacing: -0.01em;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
-  .sim-date-chip {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--n600);
-    background: var(--n400);
-    padding: 4px 9px;
-    border-radius: 8px;
-  }
-  .add-circle-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 999px;
+  .today-black-pill {
     border: none;
     background: var(--n900);
-    color: #FFF;
-    font-size: 20px;
-    line-height: 1;
-    display: flex;
+    color: var(--n200);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  /* Overlapping Calo Member Avatars (Exact Figma Calendar/Quests style) */
+  .avatar-stack {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  .av-circle {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    border: 2px solid var(--n200);
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    transition: transform 0.16s var(--ease);
+    margin-left: -6px;
+    flex-shrink: 0;
   }
-  .add-circle-btn:active { transform: scale(0.92); }
+  .av-circle:first-child { margin-left: 0; }
+  .av-circle.on-grey { border-color: var(--n300); }
+  .av-more {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--n800);
+    margin-left: 4px;
+  }
 
-  /* Dual Primary Segmented Tabs (Reminders | Tasks) */
-  .seg-tabs {
-    background: var(--n400);
-    padding: 4px;
-    border-radius: 14px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px;
+  /* Calo Signature Orange Underline Tabs (Exact Quests & To-Do Detail pattern!) */
+  .underline-tabs {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--n400);
     margin-bottom: 14px;
   }
-  .seg-tab {
+  .u-tab {
+    flex: 1;
     border: none;
     background: transparent;
     font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--n600);
-    height: 36px;
-    border-radius: 10px;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
+    color: var(--n700);
+    padding: 8px 4px 10px;
     cursor: pointer;
-    display: flex;
+    position: relative;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    transition: all 0.22s var(--ease);
+    transition: color 0.18s ease;
   }
-  .seg-tab.active {
-    background: var(--n200);
-    color: var(--n800);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-  }
-  .tab-count {
-    font-size: 11px;
+  .u-tab.active {
+    color: var(--brand);
     font-weight: 600;
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: var(--n300);
-    color: var(--n600);
   }
-  .seg-tab.active .tab-count {
-    background: var(--brand-soft);
+  .u-tab.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--brand);
+  }
+  .u-count {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 0 6px;
+    height: 18px;
+    border-radius: 6px;
+    background: var(--n400);
+    color: var(--n600);
+    display: inline-flex;
+    align-items: center;
+  }
+  .u-tab.active .u-count {
+    background: var(--brand-tint);
     color: var(--brand);
   }
 
-  /* Filter Pills Row */
-  .filter-row {
+  /* Calo Filter Strip (Matches To-Do Detail sub-filters / Member filter) */
+  .filter-strip {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     overflow-x: auto;
     scrollbar-width: none;
     margin-bottom: 14px;
-    padding-bottom: 2px;
   }
-  .filter-row::-webkit-scrollbar { display: none; }
-  .filter-pill {
-    border: 1px solid transparent;
+  .filter-strip::-webkit-scrollbar { display: none; }
+  .f-chip {
+    border: none;
     background: var(--n200);
     color: var(--n700);
     font-family: inherit;
-    font-size: 12.5px;
+    font-size: 13.5px;
     font-weight: 500;
-    padding: 6px 12px;
+    height: 32px;
+    padding: 0 12px;
     border-radius: 999px;
     cursor: pointer;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     transition: all 0.18s var(--ease);
   }
-  .filter-pill.active {
-    background: var(--n800);
-    color: #FFF;
+  .f-chip.active {
+    background: var(--brand-tint);
+    color: var(--brand);
     font-weight: 600;
   }
 
-  /* Time Buckets */
-  .bucket {
-    margin-bottom: 16px;
-  }
-  .bucket-header {
+  /* Section Headers (Matches Calendar "Tuesday, 4-29" & Quests "completed ( 1 )") */
+  .sec-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 4px 8px;
+    margin: 14px 2px 10px;
   }
-  .bucket-title {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--n600);
+  .sec-head:first-of-type { margin-top: 2px; }
+  .sec-title {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 600;
+    color: var(--n800);
     display: flex;
     align-items: center;
     gap: 6px;
   }
-  .bucket-title.overdue { color: var(--error); }
-  .bucket-title.today { color: var(--brand); }
-  .bucket-hint {
-    font-size: 11.5px;
-    color: var(--n500);
+  .sec-title.overdue { color: var(--error); }
+  .sec-title.muted {
+    font-weight: 500;
+    color: var(--n600);
+    cursor: pointer;
+  }
+  .sec-sub {
+    font-size: 12.5px;
+    color: var(--n600);
   }
 
-  /* Grouped White Card for Bucket Items */
-  .bucket-card {
+  /* ===== CALO INDIVIDUAL FLOATING WHITE CARDS (Exact To-Do Detail & Quests style!) ===== */
+  .card-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .calo-item-card {
     background: var(--n200);
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-  }
-  .bucket-card.overdue-card {
-    box-shadow: inset 0 0 0 1.2px rgba(255, 70, 42, 0.24), 0 2px 10px rgba(255, 70, 42, 0.06);
-  }
-
-  /* Reminder Item Row */
-  .rem-row {
+    border-radius: 16px;
+    padding: 14px 16px;
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    padding: 14px 16px;
-    position: relative;
     cursor: pointer;
-    transition: background 0.16s ease, opacity 0.28s ease;
+    transition: transform 0.16s var(--ease), background 0.2s ease;
   }
-  .rem-row:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    left: 48px;
-    right: 16px;
-    bottom: 0;
-    height: 1px;
-    background: var(--n400);
+  .calo-item-card:active { transform: scale(0.99); }
+  .calo-item-card.overdue {
+    box-shadow: inset 0 0 0 1.2px rgba(255, 70, 42, 0.28);
   }
-  .rem-row:hover { background: #FAFAFA; }
-  .rem-row.just-added {
-    animation: flashRow 1.6s var(--ease);
+  .calo-item-card.just-added {
+    animation: caloFlash 1.5s var(--ease);
   }
-  @keyframes flashRow {
-    0% { background: rgba(245, 112, 30, 0.16); }
-    100% { background: transparent; }
+  @keyframes caloFlash {
+    0% { background: #FFF1E6; }
+    100% { background: var(--n200); }
   }
 
-  .check-btn {
+  /* Exact Calo To-Do Detail Checkbox (22px circle, #9298A1 border -> #2DA039 solid green check) */
+  .calo-check {
     width: 22px;
     height: 22px;
-    margin-top: 1px;
-    border-radius: 99px;
-    border: 1.8px solid #C5C7CD;
+    margin-top: 2px;
+    border-radius: 999px;
+    border: 1.6px solid var(--n500);
     background: transparent;
     cursor: pointer;
     flex-shrink: 0;
@@ -370,187 +386,136 @@
     transition: all 0.2s var(--ease);
     color: transparent;
   }
-  .check-btn.overdue { border-color: var(--error); background: var(--error-soft); }
-  .check-btn:hover { border-color: var(--brand); }
-  .check-btn.checked {
+  .calo-check.overdue {
+    border-color: var(--error);
+    background: var(--error-tint);
+  }
+  .calo-check.checked {
     background: var(--success);
     border-color: var(--success);
     color: #FFF;
   }
 
-  .rem-main {
+  .item-body {
     flex: 1;
     min-width: 0;
   }
-  .rem-title {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--n800);
-    line-height: 1.35;
-    margin-bottom: 5px;
+  .item-top-row {
     display: flex;
-    align-items: center;
-    gap: 6px;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
   }
-  .rem-row.completed .rem-title {
+  .item-title {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 500;
+    color: var(--n800);
+  }
+  .calo-item-card.completed .item-title {
     color: var(--n500);
     text-decoration: line-through;
   }
-  .rem-meta {
+  .item-bottom-row {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
+    flex-wrap: wrap;
     gap: 6px;
-    font-size: 12.5px;
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 20px;
     color: var(--n600);
   }
-  .meta-time {
-    font-weight: 500;
-    color: var(--n700);
-  }
-  .meta-time.overdue {
-    color: var(--error);
-    font-weight: 600;
-  }
-  /* Small-radius non-clickable tags (Wendy's rule: 6px-8px radius = non-clickable tag) */
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 2px 7px;
-    border-radius: 6px;
-    line-height: 1.4;
-  }
-  .tag-neutral { background: var(--n300); color: var(--n700); }
-  .tag-brand { background: var(--brand-soft); color: var(--brand); }
-  .tag-success { background: var(--success-soft); color: var(--success); }
-  .tag-warning { background: var(--warning-soft); color: #C97200; }
-  .tag-error { background: var(--error-soft); color: var(--error); }
+  .time-txt { color: var(--n600); font-size: 13.5px; }
+  .time-txt.overdue { color: var(--error); font-weight: 500; }
 
-  /* Family Assignee Micro Avatar */
-  .assignee-chip {
+  /* Exact Calo Small-Radius Non-Clickable Tag (6px radius, #F5F5F5 bg + #565656 text like "Costco" / "weekly") */
+  .calo-tag {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 2px 7px 2px 3px;
+    font-size: 12.5px;
+    line-height: 18px;
+    font-weight: 500;
+    padding: 2px 8px;
     border-radius: 6px;
     background: var(--n300);
     color: var(--n700);
+    white-space: nowrap;
   }
-  .mini-av {
-    width: 16px;
-    height: 16px;
-    border-radius: 99px;
-    font-size: 10px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
+  .calo-tag.brand { background: var(--brand-tint); color: var(--brand); }
+  .calo-tag.error { background: var(--error-tint); color: var(--error); }
+  .calo-tag.success { background: var(--success-tint); color: var(--success); }
 
-  /* Scheduled Tasks (AI Automations Tab) */
-  .task-intro {
-    font-size: 12.5px;
-    color: var(--n600);
-    padding: 0 4px 12px;
-    line-height: 1.45;
-  }
-  .task-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+  /* ===== SCHEDULED TASKS (AI AUTOMATIONS) CARDS IN CALO STYLE ===== */
   .task-card {
     background: var(--n200);
     border-radius: 20px;
     padding: 16px;
     cursor: pointer;
     transition: opacity 0.2s ease, transform 0.16s var(--ease);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
   }
   .task-card:active { transform: scale(0.99); }
-  .task-card.paused { opacity: 0.62; }
-  .task-top {
+  .task-card.paused { opacity: 0.6; }
+  .task-head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 8px;
   }
-  .task-icon-title {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    min-width: 0;
-  }
-  .task-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: var(--n300);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 17px;
-    flex-shrink: 0;
-  }
-  .task-name {
-    font-size: 15px;
+  .task-title {
+    font-size: 16px;
+    line-height: 22px;
     font-weight: 600;
     color: var(--n800);
-    line-height: 1.3;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
-  .task-schedule {
-    font-size: 12px;
+  .task-sub {
+    font-size: 13.5px;
+    line-height: 19px;
     color: var(--n600);
-    font-weight: 500;
   }
 
-  /* Official Calo Toggle Switch */
-  .calo-toggle {
-    width: 44px;
+  /* Official Calo Toggle Switch (#F5701E Brand Orange) */
+  .calo-switch {
+    width: 46px;
     height: 26px;
     border-radius: 99px;
-    background: #D8D9DC;
-    padding: 3px;
+    background: #D9DADC;
     border: none;
+    padding: 3px;
+    position: relative;
     cursor: pointer;
     flex-shrink: 0;
-    position: relative;
     transition: background 0.22s var(--ease);
   }
-  .calo-toggle.on { background: var(--brand); }
-  .calo-toggle::after {
+  .calo-switch.on { background: var(--brand); }
+  .calo-switch::after {
     content: '';
     width: 20px;
     height: 20px;
     border-radius: 99px;
-    background: #FFF;
+    background: var(--n200);
     position: absolute;
     left: 3px;
     top: 3px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.16);
     transition: transform 0.22s var(--ease);
   }
-  .calo-toggle.on::after { transform: translateX(18px); }
+  .calo-switch.on::after { transform: translateX(20px); }
 
-  .task-run-row {
-    margin-top: 10px;
+  .task-footer {
+    margin-top: 12px;
     padding-top: 10px;
     border-top: 1px solid var(--n400);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--n600);
   }
-  .run-status {
+  .task-run-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -559,78 +524,140 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .status-dot {
+  .s-dot {
     width: 6px;
     height: 6px;
     border-radius: 99px;
     flex-shrink: 0;
   }
 
-  /* Calendar Projection View */
-  .cal-week-strip {
-    background: var(--n200);
-    border-radius: 20px;
-    padding: 12px 10px;
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-    margin-bottom: 14px;
-    text-align: center;
-  }
-  .cal-day {
-    padding: 6px 2px;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.18s ease;
-  }
-  .cal-day .dow { font-size: 11px; color: var(--n600); margin-bottom: 4px; }
-  .cal-day .dom { font-size: 15px; font-weight: 600; color: var(--n800); }
-  .cal-day .dots { display: flex; justify-content: center; gap: 3px; margin-top: 4px; height: 5px; }
-  .cal-day .dots span { width: 4px; height: 4px; border-radius: 99px; }
-  .cal-day.active { background: var(--n800); }
-  .cal-day.active .dow, .cal-day.active .dom { color: #FFF; }
-
-  .cal-section-card {
-    background: var(--n200);
-    border-radius: 20px;
-    padding: 16px;
-    margin-bottom: 12px;
-  }
-  .cal-proj-banner {
-    background: #FFF9F4;
-    border: 1px solid rgba(245, 112, 30, 0.2);
-    border-radius: 16px;
-    padding: 12px 14px;
-    margin-bottom: 12px;
-  }
-  .cal-proj-head {
+  /* ===== EXACT CALO CALENDAR PROJECTION VIEW (Matches calendar/agenda Figma!) ===== */
+  .cal-top-controls {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--brand);
-    margin-bottom: 8px;
+    gap: 8px;
+    margin: 4px 0 12px;
   }
-  .cal-proj-link {
-    background: none;
-    border: none;
+  .cal-week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .cal-col-dow {
+    font-size: 12.5px;
     color: var(--n600);
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
+    margin-bottom: 6px;
   }
-  .cal-event-item {
+  .cal-col-dow.active { color: var(--n800); font-weight: 600; }
+  .cal-tile {
+    background: var(--n200);
+    border-radius: 12px;
+    height: 46px;
     display: flex;
-    gap: 12px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--n400);
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--n800);
+    position: relative;
+    cursor: pointer;
+    transition: box-shadow 0.16s ease;
   }
-  .cal-event-item:last-child { border-bottom: none; padding-bottom: 0; }
-  .cal-event-bar { width: 4px; border-radius: 99px; background: #A9E997; flex-shrink: 0; }
+  .cal-tile.past { color: var(--n600); font-weight: 500; }
+  .cal-tile.active {
+    color: var(--brand);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+  .cal-tile-dot {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+  }
 
-  /* Bottom Tap-to-talk Floating Bar (Matches Calo App Figma) */
+  /* Calo Pastel Event Cards (Exact Figma Calendar Agenda style!) */
+  .cal-event-card {
+    border-radius: 18px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .cal-event-card.multi-stripe {
+    background: linear-gradient(125deg, #F8ECC6 0%, #F8ECC6 25%, #DCEBFF 25%, #DCEBFF 50%, #F8E0EE 50%, #F8E0EE 75%, #DFF5D8 75%, #DFF5D8 100%);
+  }
+  .cal-ev-title {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 500;
+    color: var(--n800);
+    margin-bottom: 6px;
+  }
+  .cal-ev-time {
+    font-size: 14px;
+    color: var(--n700);
+  }
+
+  /* Subtle Reminder Projection Strip on Calendar */
+  .cal-rem-proj {
+    background: var(--n200);
+    border-radius: 18px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .cal-rem-proj-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .cal-rem-proj-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cal-rem-manage {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--n600);
+    cursor: pointer;
+  }
+
+  /* Exact Calo Floating Orange "+" FAB (56x56, bottom-right above Tap to talk) */
+  .calo-fab {
+    position: absolute;
+    right: 16px;
+    bottom: 94px;
+    width: 54px;
+    height: 54px;
+    border-radius: 999px;
+    border: none;
+    background: var(--brand);
+    color: #FFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(245, 112, 30, 0.34);
+    cursor: pointer;
+    z-index: 25;
+    transition: transform 0.16s var(--ease);
+  }
+  .calo-fab:active { transform: scale(0.92); }
+
+  /* Exact Calo Bottom "Tap to talk" Pill (60px height, link icon + Tap to talk + keyboard icon) */
   .bottom-dock {
     position: absolute;
     left: 0;
@@ -639,33 +666,32 @@
     padding: 10px 16px 24px;
     background: linear-gradient(180deg, rgba(245,245,245,0) 0%, rgba(245,245,245,0.92) 32%, #F5F5F5 100%);
     pointer-events: none;
+    z-index: 20;
   }
   .talk-pill {
     pointer-events: auto;
-    height: 56px;
+    height: 60px;
     background: var(--n200);
-    border-radius: 999px;
-    padding: 6px;
+    border-radius: 60px;
+    padding: 8px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
     cursor: pointer;
-    transition: transform 0.16s var(--ease);
   }
-  .talk-pill:active { transform: scale(0.985); }
-  .talk-circle {
+  .talk-btn-icon {
     width: 44px;
     height: 44px;
-    border-radius: 99px;
+    border-radius: 999px;
     background: var(--n300);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--n800);
+    color: var(--n900);
   }
-  .talk-label {
-    font-size: 16px;
+  .talk-text {
+    font-size: 18px;
     font-weight: 600;
     color: var(--n900);
   }
@@ -674,65 +700,60 @@
     bottom: 7px;
     left: 50%;
     transform: translateX(-50%);
-    width: 134px;
+    width: 144px;
     height: 5px;
     border-radius: 99px;
-    background: rgba(0, 0, 0, 0.22);
+    background: #D9D9D9;
+    z-index: 22;
   }
 
   /* Toast */
   .phone-toast {
     position: absolute;
-    top: 106px;
+    top: 112px;
     left: 20px;
     right: 20px;
     background: rgba(38, 38, 38, 0.94);
     color: #FFF;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 500;
     padding: 10px 14px;
     border-radius: 14px;
     text-align: center;
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
     opacity: 0;
-    transform: translateY(-10px) scale(0.97);
+    transform: translateY(-8px);
     pointer-events: none;
-    transition: all 0.26s var(--ease);
+    transition: all 0.24s var(--ease);
     z-index: 40;
   }
-  .phone-toast.show {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  .phone-toast.show { opacity: 1; transform: translateY(0); }
 
-  /* Muse/Calo Floating Bottom Sheet Modal */
+  /* Floating Bottom Sheet (Exact Calo Previously / Detail modal language) */
   .sheet-backdrop {
     position: absolute;
     inset: 0;
     background: rgba(0, 0, 0, 0.34);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.24s ease;
+    transition: opacity 0.22s ease;
     z-index: 50;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    padding: 12px 12px 22px;
+    padding: 12px 12px 20px;
   }
-  .sheet-backdrop.open {
-    opacity: 1;
-    pointer-events: auto;
-  }
+  .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
   .sheet-card {
     width: 100%;
     max-height: 78%;
     overflow-y: auto;
     background: var(--n200);
-    border-radius: 30px;
+    border-radius: 28px;
     padding: 20px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
-    transform: translateY(36px);
-    transition: transform 0.28s var(--ease);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+    transform: translateY(32px);
+    transition: transform 0.26s var(--ease);
   }
   .sheet-backdrop.open .sheet-card { transform: translateY(0); }
   .sheet-head {
@@ -743,10 +764,10 @@
     margin-bottom: 14px;
   }
   .sheet-title {
-    font-size: 19px;
-    font-weight: 700;
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 600;
     color: var(--n800);
-    line-height: 1.3;
   }
   .sheet-close {
     width: 34px;
@@ -755,7 +776,7 @@
     border: 1px solid var(--n400);
     background: var(--n300);
     color: var(--n800);
-    font-size: 16px;
+    font-size: 15px;
     cursor: pointer;
     flex-shrink: 0;
     display: flex;
@@ -773,69 +794,80 @@
     align-items: center;
     justify-content: space-between;
     padding: 11px 0;
-    font-size: 13.5px;
+    font-size: 14px;
     border-bottom: 1px solid var(--n400);
   }
   .sheet-kv:last-child { border-bottom: none; }
   .sheet-kv .k { color: var(--n600); }
-  .sheet-kv .v { color: var(--n800); font-weight: 600; text-align: right; }
+  .sheet-kv .v { color: var(--n800); font-weight: 500; text-align: right; }
 
-  .member-select-row {
+  .member-pick-row {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
     margin-top: 8px;
   }
-  .member-opt {
+  .m-pick {
     border: 1.5px solid var(--n400);
     background: var(--n200);
     border-radius: 999px;
-    padding: 5px 11px;
-    font-size: 12.5px;
-    font-weight: 600;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 500;
     color: var(--n700);
     cursor: pointer;
     font-family: inherit;
   }
-  .member-opt.selected {
+  .m-pick.selected {
     border-color: var(--brand);
-    background: var(--brand-soft);
+    background: var(--brand-tint);
     color: var(--brand);
+    font-weight: 600;
   }
   .sheet-actions {
     display: flex;
     gap: 10px;
     margin-top: 16px;
   }
-  .btn-pill {
+  .calo-btn {
     flex: 1;
-    height: 44px;
+    height: 46px;
     border-radius: 999px;
     border: none;
     font-family: inherit;
-    font-size: 14.5px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 500;
     cursor: pointer;
   }
-  .btn-primary { background: var(--n900); color: #FFF; }
-  .btn-danger { background: var(--error-soft); color: var(--error); flex: 0.65; }
-  .btn-ghost { background: var(--n300); color: var(--n800); }
+  .calo-btn.primary { background: var(--n900); color: #FFF; }
+  .calo-btn.brand { background: var(--brand); color: #FFF; }
+  .calo-btn.danger-link { background: var(--error-tint); color: var(--error); flex: 0.65; }
 
-  /* Timeline inside Task Detail Sheet */
-  .run-timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 8px;
+  .eyebrow-caps {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--n800);
+    text-transform: uppercase;
+    margin: 12px 0 8px;
   }
-  .run-step {
+  .run-row {
     display: flex;
     gap: 10px;
-    align-items: flex-start;
+    padding-bottom: 12px;
+    position: relative;
   }
-  .run-step-dot {
-    width: 18px;
-    height: 18px;
+  .run-row:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 22px;
+    bottom: 2px;
+    border-left: 1.5px dashed #D8D9DC;
+  }
+  .run-ring {
+    width: 19px;
+    height: 19px;
     border-radius: 99px;
     border: 1.5px solid var(--success);
     color: var(--success);
@@ -844,29 +876,28 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    margin-top: 2px;
+    margin-top: 1px;
+    background: #FFF;
   }
 
-  /* ===== RIGHT PRESENTATION / DEMO CONTROL PANEL ===== */
+  /* ===== RIGHT PRESENTATION PANEL ===== */
   .side-panel {
     flex: 1;
     max-width: 520px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 16px;
   }
   .panel-box {
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(38, 38, 38, 0.06);
+    background: var(--n200);
     border-radius: 24px;
     padding: 22px 24px;
-    box-shadow: 0 8px 28px rgba(38, 34, 28, 0.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
   }
-  .eyebrow {
-    font-size: 11.5px;
+  .panel-eyebrow {
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--brand);
     margin-bottom: 6px;
@@ -874,73 +905,72 @@
   .panel-h1 {
     font-family: var(--font-serif);
     font-size: 24px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--n800);
     margin-bottom: 8px;
   }
   .panel-desc {
-    font-size: 13.5px;
+    font-size: 14px;
     color: var(--n600);
     line-height: 1.6;
   }
-
-  .scenario-grid {
+  .sc-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
     margin-top: 14px;
   }
-  .scenario-btn {
+  .sc-btn {
     border: 1.5px solid var(--n400);
     background: var(--n200);
-    border-radius: 14px;
+    border-radius: 16px;
     padding: 12px 14px;
     text-align: left;
     cursor: pointer;
     font-family: inherit;
-    transition: all 0.18s var(--ease);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    transition: all 0.18s var(--ease);
   }
-  .scenario-btn:hover { border-color: #CFCFD4; background: #FCFCFC; }
-  .scenario-btn.active {
+  .sc-btn:hover { background: #FAFAFA; }
+  .sc-btn.active {
     border-color: var(--brand);
     background: #FFF9F5;
   }
-  .sc-title { font-size: 13.5px; font-weight: 600; color: var(--n800); margin-bottom: 2px; }
-  .sc-sub { font-size: 12px; color: var(--n600); line-height: 1.4; }
-  .sc-badge {
-    font-size: 11px;
-    font-weight: 700;
+  .sc-t { font-size: 14px; font-weight: 600; color: var(--n800); margin-bottom: 2px; }
+  .sc-s { font-size: 12.5px; color: var(--n600); line-height: 1.4; }
+  .sc-tag {
+    font-size: 11.5px;
+    font-weight: 600;
     padding: 3px 8px;
     border-radius: 6px;
     background: var(--n300);
     color: var(--n600);
     flex-shrink: 0;
   }
-  .scenario-btn.active .sc-badge {
-    background: var(--brand);
-    color: #FFF;
-  }
+  .sc-btn.active .sc-tag { background: var(--brand); color: #FFF; }
 
-  .rationale-list {
+  .spec-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     margin-top: 12px;
   }
-  .rat-item {
+  .spec-row {
     display: flex;
     gap: 10px;
     align-items: flex-start;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--n700);
   }
-  .rat-num {
+  .spec-num {
     width: 22px;
     height: 22px;
-    border-radius: 7px;
-    background: var(--brand-soft);
+    border-radius: 6px;
+    background: var(--brand-tint);
     color: var(--brand);
     font-size: 12px;
     font-weight: 700;
@@ -950,20 +980,16 @@
     flex-shrink: 0;
     margin-top: 1px;
   }
-  .rat-text {
-    font-size: 13px;
-    color: var(--n700);
-    line-height: 1.55;
-  }
-  .rat-text strong { color: var(--n800); }
+  .spec-row strong { color: var(--n800); }
 
-  .empty-state {
+  .empty-card {
     background: var(--n200);
     border-radius: 20px;
-    padding: 32px 20px;
+    padding: 28px 20px;
     text-align: center;
     color: var(--n600);
-    font-size: 13.5px;
+    font-size: 14px;
+    line-height: 1.55;
   }
 
   @media (max-width: 920px) {
@@ -976,46 +1002,51 @@
 <body>
 
 <div class="workspace">
-  <!-- ===== LEFT: INTERACTIVE CALO MOBILE PROTOTYPE ===== -->
+  <!-- ===== LEFT: CALO APP 390x844 PROTOTYPE ===== -->
   <div class="phone-stage">
     <div class="phone-bezel">
       <div class="phone-screen">
         <!-- iOS Status Bar -->
         <div class="ios-status">
           <span>9:41</span>
-          <div class="dynamic-island"></div>
           <div class="status-icons">
-            <svg width="16" height="11" viewBox="0 0 17 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg>
-            <svg width="15" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10.5 10.5 0 0 1 14 0"/><path d="M3.8 7.2a6.5 6.5 0 0 1 8.4 0"/><circle cx="8" cy="10.2" r="1.1" fill="currentColor" stroke="none"/></svg>
-            <svg width="24" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.7" y="0.7" width="20.6" height="10.6" rx="2.8" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.6" width="16.8" height="6.8" rx="1.4" fill="currentColor"/><path d="M23 4.2v3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg>
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10.5 10.5 0 0 1 14 0"/><path d="M3.8 7.2a6.5 6.5 0 0 1 8.4 0"/><circle cx="8" cy="10.2" r="1.1" fill="currentColor" stroke="none"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.7" y="0.7" width="20.6" height="10.6" rx="2.8" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.6" width="16.8" height="6.8" rx="1.4" fill="currentColor"/><path d="M23 4.2v3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </div>
         </div>
 
-        <!-- Calo Top Nav -->
+        <!-- Calo Top Nav (Exact Figma structure) -->
         <nav class="calo-top-nav">
           <div class="nav-avatar">A</div>
           <div class="nav-pills">
+            <button class="nav-pill" data-top="home" onclick="switchTopView('home')">Home</button>
             <button class="nav-pill" data-top="calendar" onclick="switchTopView('calendar')">Calendar</button>
             <button class="nav-pill active" data-top="reminders" onclick="switchTopView('reminders')">Reminders</button>
             <button class="nav-pill" data-top="lists" onclick="switchTopView('lists')">Lists</button>
           </div>
         </nav>
 
-        <!-- Dynamic Scrollable Body -->
+        <!-- Dynamic Body -->
         <main class="phone-body" id="phoneBody"></main>
 
         <!-- Toast -->
         <div class="phone-toast" id="phoneToast"></div>
 
-        <!-- Bottom Floating Tap to talk Bar -->
+        <!-- Exact Calo Orange Floating "+" FAB -->
+        <button class="calo-fab" onclick="openCreateSheet()" aria-label="Add reminder or task" title="新建提醒或定时任务">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+
+        <!-- Exact Calo Bottom "Tap to talk" Pill -->
         <div class="bottom-dock">
-          <div class="talk-pill" onclick="triggerVoiceAdd()" title="点击模拟语音添加多人提醒">
-            <div class="talk-circle">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+          <div class="talk-pill" onclick="openCreateSheet()" title="模拟语音添加提醒或定时任务">
+            <div class="talk-btn-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             </div>
-            <div class="talk-label">Tap to talk</div>
-            <div class="talk-circle">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>
+            <div class="talk-text">Tap to talk</div>
+            <div class="talk-btn-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>
             </div>
           </div>
         </div>
@@ -1029,76 +1060,76 @@
     </div>
   </div>
 
-  <!-- ===== RIGHT: PRESENTATION & SCENARIO SIMULATOR ===== -->
+  <!-- ===== RIGHT: PRESENTATION & SCENARIO PANEL ===== -->
   <aside class="side-panel">
     <div class="panel-box">
-      <div class="eyebrow">Interactive Prototype · For Wendy &amp; Max</div>
-      <h1 class="panel-h1">提醒列表 &amp; AI 定时任务方案</h1>
+      <div class="panel-eyebrow">Calo App Design System · Prototype</div>
+      <h1 class="panel-h1">Reminders &amp; Scheduled Tasks</h1>
       <p class="panel-desc">
-        在同一个「Reminders」管理入口下，用双 Tab 清晰隔离<strong>「提醒我（人做 · 勾选完成）」</strong>与<strong>「AI 定时任务（Calo 替我盯 · 开关控制）」</strong>，并支持切到顶部 <strong>Calendar</strong> 查看日历轻投影效果。
+        严格遵循 Calo App 规范（<code>#F5F5F5</code> 画布、独立 <code>16px</code> 白卡、品牌橙下划线 Tab、重叠成员头像、小圆角标签、右下角橙色 <code>+</code> FAB 与底部 <code>Tap to talk</code> 栏）。点击下方场景可一键演示：
       </p>
 
-      <div class="scenario-grid">
-        <button class="scenario-btn active" id="sc-dec19" onclick="applyScenario('dec19')">
+      <div class="sc-list">
+        <button class="sc-btn active" id="sc-dec19" onclick="applyScenario('dec19')">
           <div>
-            <div class="sc-title">📅 场景 1：今天 12 月 19 日（默认态）</div>
-            <div class="sc-sub">「每月 20 号交房租」在明天，自然排在「30 号预约医院」之前</div>
+            <div class="sc-t">📅 场景 1：今天 Dec 19（默认排序）</div>
+            <div class="sc-s">「每月 20 号交房租」在明天，自然排在「30 号预约医院」之前</div>
           </div>
-          <span class="sc-badge">Dec 19</span>
+          <span class="sc-tag">Dec 19</span>
         </button>
 
-        <button class="scenario-btn" id="sc-dec21-paid" onclick="applyScenario('dec21_paid')">
+        <button class="sc-btn" id="sc-dec21-paid" onclick="applyScenario('dec21_paid')">
           <div>
-            <div class="sc-title">✅ 场景 2：后天 21 号 · 房租已交完</div>
-            <div class="sc-sub">交房租滚至 <strong>Jan 20 · Monthly</strong> 退到后面，30 号预约医院顺位顶上</div>
+            <div class="sc-t">✓ 场景 2：后天 Dec 21 · 房租已交完</div>
+            <div class="sc-s">交房租滚至 <strong>Jan 20 · Monthly</strong> 退后，30 号预约医院顺位顶上</div>
           </div>
-          <span class="sc-badge">Dec 21</span>
+          <span class="sc-tag">已滚动</span>
         </button>
 
-        <button class="scenario-btn" id="sc-dec21-overdue" onclick="applyScenario('dec21_overdue')">
+        <button class="sc-btn" id="sc-dec21-overdue" onclick="applyScenario('dec21_overdue')">
           <div>
-            <div class="sc-title">⚠️ 场景 3：后天 21 号 · 房租忘了交</div>
-            <div class="sc-sub">交房租标红置顶 <strong>Overdue</strong>；点击左侧圆圈勾选后即刻滚入下月</div>
+            <div class="sc-t">! 场景 3：后天 Dec 21 · 房租忘了交</div>
+            <div class="sc-s">交房租标红置顶 <strong>Overdue</strong>；点击左侧 <code>○</code> 勾选后即刻滚入下月</div>
           </div>
-          <span class="sc-badge">Overdue</span>
+          <span class="sc-tag">逾期置顶</span>
         </button>
 
-        <button class="scenario-btn" id="sc-tasks" onclick="applyScenario('tasks')">
+        <button class="sc-btn" id="sc-tasks" onclick="applyScenario('tasks')">
           <div>
-            <div class="sc-title">🤖 场景 4：切换至「Tasks（定时任务）」Tab</div>
-            <div class="sc-sub">位置固定不乱跳，独立开关 + 上次执行结果（新闻推送 / 盯演唱会票）</div>
+            <div class="sc-t">🤖 场景 4：Tasks（AI 定时任务）Tab</div>
+            <div class="sc-s">位置固定不乱跳，橙色开关 + 上次执行状态，点击查看历史运行时间线</div>
           </div>
-          <span class="sc-badge">Tasks</span>
+          <span class="sc-tag">Tasks</span>
         </button>
 
-        <button class="scenario-btn" id="sc-calendar" onclick="applyScenario('calendar')">
+        <button class="sc-btn" id="sc-calendar" onclick="applyScenario('calendar')">
           <div>
-            <div class="sc-title">🗓 场景 5：切到「Calendar」看轻投影</div>
-            <div class="sc-sub">主管理在列表，日历仅在当日顶部轻投影带时间的提醒，不污染行程</div>
+            <div class="sc-t">🗓 场景 5：Calendar 日历轻投影视图</div>
+            <div class="sc-s">对齐 Calo 官方日历（多色条纹行程卡 + 顶部当日提醒轻投影）</div>
           </div>
-          <span class="sc-badge">投影视图</span>
+          <span class="sc-tag">日历投影</span>
         </button>
       </div>
     </div>
 
     <div class="panel-box">
-      <div class="eyebrow">Design Rationale · 对齐要点</div>
-      <div class="rationale-list">
-        <div class="rat-item">
-          <div class="rat-num">1</div>
-          <div class="rat-text"><strong>独立列表为主阵地 + 日历轻投影</strong>：解决“不想把起床/交房租塞进日程”和“翻日历找不到下月提醒”，同时兼容 Google 日历视图习惯。</div>
+      <div class="panel-eyebrow">Design System &amp; UX Highlights</div>
+      <div class="spec-list">
+        <div class="spec-row">
+          <div class="spec-num">1</div>
+          <div><strong>100% 沿用 Calo App 视觉语法</strong>：独立白卡列表（对齐 <code>To-Do List Detail</code>）、橙色下划线双 Tab（对齐 <code>Quests</code>）、小圆角 <code>6px</code> 只读标签（<code>monthly</code> / <code>daily</code>）、重叠彩色成员头像与右下角橙色 <code>+</code> 悬浮球。</div>
         </div>
-        <div class="rat-item">
-          <div class="rat-num">2</div>
-          <div class="rat-text"><strong>时间分桶排序 + 固定循环筛选</strong>：默认按 <code>Overdue → Today → Upcoming → Later</code> 防漏事；点击顶部 <code>🔁 Repeating</code> 筛选可像闹钟一样固定位置集中管理循环提醒。</div>
+        <div class="spec-row">
+          <div class="spec-num">2</div>
+          <div><strong>独立列表主管理 + 日历轻投影</strong>：日常在 <code>Reminders</code> 集中管理与删改，日历页仅在当日上方轻投影带时间的提醒，绝不污染彩色日程块。</div>
         </div>
-        <div class="rat-item">
-          <div class="rat-num">3</div>
-          <div class="rat-text"><strong>多人提醒体系化</strong>：每条卡片明确标注<strong>提醒对象</strong>（You / David / Sarah / Everyone）及发起人，点击卡片可配置“任一人完成 / 全员各自完成”与触达设备。</div>
+        <div class="spec-row">
+          <div class="spec-num">3</div>
+          <div><strong>时间分桶 + 循环固定筛选</strong>：默认 <code>Overdue → Today → This Month → Later</code> 防漏事；点顶部 <code>Repeating</code> 可像闹钟一样固定位置集中管循环提醒。</div>
         </div>
-        <div class="rat-item">
-          <div class="rat-num">4</div>
-          <div class="rat-text"><strong>人做（Reminders）与 AI 做（Tasks）双 Tab 隔离</strong>：提醒用勾选圆圈 <code>○</code> 与逾期逻辑；AI 定时任务用橙色开关 <code>Toggle</code> 与上次执行记录，互不打架。</div>
+        <div class="spec-row">
+          <div class="spec-num">4</div>
+          <div><strong>家庭多人提醒闭环</strong>：右上角重叠成员头像一眼分辨提醒对象，点卡片可改提醒成员、查看触达设备与完成规则（任一人完成 / 指定人完成）。</div>
         </div>
       </div>
     </div>
@@ -1107,59 +1138,58 @@
 
 <script>
   const MEMBERS = {
-    Alex:     { label: 'You',      initial: 'A', bg: '#FFDD8F', fg: '#42371B' },
-    David:    { label: 'David',    initial: 'D', bg: '#A9E997', fg: '#0A2B00' },
-    Sarah:    { label: 'Sarah',    initial: 'S', bg: '#F7D0E8', fg: '#4A1537' },
-    Emma:     { label: 'Emma',     initial: 'E', bg: '#C0C5FF', fg: '#00092E' },
-    Everyone: { label: 'Everyone', initial: '★', bg: '#FDE8DB', fg: '#F5701E' }
+    Alex:     { label: 'Alex (You)', short: 'You',   initial: 'A', bg: '#FFDD8F', fg: '#42371B' },
+    Emma:     { label: 'Emma',       short: 'Emma',  initial: 'E', bg: '#B8DCFF', fg: '#143656' },
+    Sarah:    { label: 'Sarah',      short: 'Sarah', initial: 'S', bg: '#F7D0E8', fg: '#4A1537' },
+    David:    { label: 'David',      short: 'David', initial: 'D', bg: '#A9E997', fg: '#0A2B00' }
   };
 
   let state = {
-    topView: 'reminders',     // 'reminders' | 'calendar' | 'lists'
-    activeTab: 'reminders',   // 'reminders' | 'tasks'
-    filter: 'all',            // 'all' | 'me' | 'assigned' | 'repeating'
-    simDay: 19,               // 19 (Dec 19) or 21 (Dec 21)
+    topView: 'reminders',    // 'reminders' | 'calendar' | 'home' | 'lists'
+    activeTab: 'reminders',  // 'reminders' | 'tasks'
+    filter: 'all',           // 'all' | 'me' | 'family' | 'repeating'
+    simDay: 19,
     calSelectedDay: 19,
-    scenario: 'dec19',
+    completedCollapsed: false,
     reminders: [],
     tasks: [
       {
         id: 't1',
-        icon: '📰',
         title: 'Monthly family & local news digest',
-        schedule: '1st of every month · 9:00 AM',
+        schedule: '1st of month · 9:00 AM',
+        members: ['Alex', 'Sarah'],
         enabled: true,
         lastRun: 'Dec 1 · Summary sent to Home',
         statusColor: 'var(--success)',
-        prompt: 'At the start of each month, summarize top local family events, school holiday news, and weather trends.',
+        prompt: 'At the start of each month, summarize local family events, school holiday updates, and key neighborhood news.',
         runs: [
           { date: 'Dec 1 · 9:00 AM', text: 'Sent 5 highlights to Alex & Sarah (Winter Fair, School Break dates).' },
-          { date: 'Nov 1 · 9:00 AM', text: 'Sent 4 highlights to Alex & Sarah.' }
+          { date: 'Nov 1 · 9:00 AM', text: 'Sent 4 local family highlights.' }
         ]
       },
       {
         id: 't2',
-        icon: '🎫',
         title: 'Watch concert ticket release',
-        schedule: 'Checks daily · 10:00 AM & 6:00 PM',
+        schedule: 'Checks daily · 10:00 AM',
+        members: ['Alex'],
         enabled: true,
         lastRun: '2h ago · No tickets on sale yet',
         statusColor: 'var(--brand)',
-        prompt: 'Monitor Jay Chou 2027 tour ticket announcements and alert me immediately when pre-sale opens.',
+        prompt: 'Keep watching official ticket sites for the upcoming concert tour and alert me immediately when pre-sale opens.',
         runs: [
-          { date: 'Today · 10:00 AM', text: 'Checked official ticketing page — still marked "Coming Soon".' },
-          { date: 'Yesterday · 6:00 PM', text: 'No new release date detected.' }
+          { date: 'Today · 10:00 AM', text: 'Checked ticketing page — still marked "Coming Soon".' },
+          { date: 'Yesterday · 10:00 AM', text: 'No release date announced yet.' }
         ]
       },
       {
         id: 't3',
-        icon: '🌤',
-        title: 'Weekend weather & outfit tips for Emma',
-        schedule: 'Every Friday · 8:00 PM',
+        title: 'Weekend weather & outfit tips',
+        schedule: 'Every Fri · 8:00 PM',
+        members: ['Alex', 'Emma', 'Sarah'],
         enabled: false,
         lastRun: 'Paused · Last run Dec 13',
         statusColor: 'var(--n500)',
-        prompt: 'Check Saturday & Sunday forecast and suggest outdoor gear or rainwear for Emma’s activities.',
+        prompt: 'Check weekend weather every Friday evening and suggest clothing or rain gear for Emma’s activities.',
         runs: [
           { date: 'Dec 13 · 8:00 PM', text: 'Suggested light rain jacket for Saturday soccer practice.' }
         ]
@@ -1168,19 +1198,19 @@
   };
 
   function getBaseReminders(mode) {
-    // dayOffset from Dec 1 -> Dec 19 = 19, Dec 20 = 20, Dec 30 = 30, Jan 20 = 51
     const rentDay = (mode === 'dec21_paid') ? 51 : 20;
-    const rentDateLabel = (mode === 'dec21_paid') ? 'Jan 20 · 9:00 AM' : 'Dec 20 · 9:00 AM';
+    const rentLabel = (mode === 'dec21_paid') ? 'Jan 20 · 9:00 AM' : 'Dec 20 · 9:00 AM';
+    const todayNum = (mode === 'dec19') ? 19 : 21;
 
     return [
       {
         id: 'r1',
         title: 'Take vitamin D',
-        dayNum: (mode === 'dec19') ? 19 : 21,
+        dayNum: todayNum,
         dateLabel: 'Today · 8:30 AM',
         timeSort: 830,
-        repeat: 'Daily',
-        assignee: 'Alex',
+        repeat: 'daily',
+        members: ['Alex'],
         createdBy: 'Alex',
         rule: 'Personal',
         channel: 'Your phone',
@@ -1189,11 +1219,11 @@
       {
         id: 'r2',
         title: 'Pick up Emma from soccer practice',
-        dayNum: (mode === 'dec19') ? 19 : 21,
+        dayNum: todayNum,
         dateLabel: 'Today · 4:30 PM',
         timeSort: 1630,
         repeat: null,
-        assignee: 'David',
+        members: ['David'],
         createdBy: 'Alex',
         rule: 'David completes',
         channel: "David's phone & Calo Hub",
@@ -1203,10 +1233,10 @@
         id: 'r3',
         title: 'Pay rent',
         dayNum: rentDay,
-        dateLabel: rentDateLabel,
+        dateLabel: rentLabel,
         timeSort: 900,
-        repeat: 'Monthly · 20th',
-        assignee: 'Everyone',
+        repeat: 'monthly',
+        members: ['Alex', 'Sarah'],
         createdBy: 'Alex',
         rule: 'Any 1 family member completes',
         channel: 'Alex & Sarah phones + Hub',
@@ -1219,7 +1249,7 @@
         dateLabel: 'Dec 22 · 6:00 PM',
         timeSort: 1800,
         repeat: null,
-        assignee: 'Sarah',
+        members: ['Sarah'],
         createdBy: 'Alex',
         rule: 'Sarah completes',
         channel: "Sarah's phone",
@@ -1232,7 +1262,7 @@
         dateLabel: 'Dec 30 · 10:00 AM',
         timeSort: 1000,
         repeat: null,
-        assignee: 'Alex',
+        members: ['Alex'],
         createdBy: 'Alex',
         rule: 'Personal',
         channel: 'Your phone & Calo Hub',
@@ -1244,14 +1274,27 @@
         dayNum: 46,
         dateLabel: 'Jan 15 · 10:00 AM',
         timeSort: 1000,
-        repeat: 'Every 3 months',
-        assignee: 'Everyone',
+        repeat: 'quarterly',
+        members: ['Alex', 'David', 'Sarah'],
         createdBy: 'Sarah',
         rule: 'Any 1 family member completes',
         channel: 'Calo Hub',
         completed: false
       }
     ];
+  }
+
+  function renderAvatarStack(memberKeys, onGrey = false) {
+    const shown = memberKeys.slice(0, 3);
+    const extra = memberKeys.length - shown.length;
+    return `
+      <span class="avatar-stack">
+        ${shown.map(k => {
+          const m = MEMBERS[k] || MEMBERS.Alex;
+          return `<span class="av-circle ${onGrey ? 'on-grey' : ''}" style="background:${m.bg};color:${m.fg}">${m.initial}</span>`;
+        }).join('')}
+        ${extra > 0 ? `<span class="av-more">+${extra}</span>` : ''}
+      </span>`;
   }
 
   let toastTimer = null;
@@ -1264,16 +1307,15 @@
   }
 
   function applyScenario(sc) {
-    state.scenario = sc;
-    document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
-    const btnMap = {
+    document.querySelectorAll('.sc-btn').forEach(b => b.classList.remove('active'));
+    const map = {
       dec19: 'sc-dec19',
       dec21_paid: 'sc-dec21-paid',
       dec21_overdue: 'sc-dec21-overdue',
       tasks: 'sc-tasks',
       calendar: 'sc-calendar'
     };
-    const btn = document.getElementById(btnMap[sc]);
+    const btn = document.getElementById(map[sc]);
     if (btn) btn.classList.add('active');
 
     if (sc === 'dec19') {
@@ -1283,7 +1325,7 @@
       state.simDay = 19;
       state.calSelectedDay = 19;
       state.reminders = getBaseReminders('dec19');
-      showToast('📅 已切到 Dec 19：20号交房租排在 30号医院预约前面');
+      showToast('📅 Dec 19：20号交房租排在 30号医院预约之前');
     } else if (sc === 'dec21_paid') {
       state.topView = 'reminders';
       state.activeTab = 'reminders';
@@ -1291,7 +1333,7 @@
       state.simDay = 21;
       state.calSelectedDay = 21;
       state.reminders = getBaseReminders('dec21_paid');
-      showToast('✅ Dec 21：本月房租已交，自动滚到 Jan 20 退后');
+      showToast('✓ Dec 21：本月房租已交，已滚至 Jan 20 退后');
     } else if (sc === 'dec21_overdue') {
       state.topView = 'reminders';
       state.activeTab = 'reminders';
@@ -1299,34 +1341,34 @@
       state.simDay = 21;
       state.calSelectedDay = 21;
       state.reminders = getBaseReminders('dec21_overdue');
-      showToast('⚠️ Dec 21：20号房租未勾，标红置顶 Overdue 防漏交');
+      showToast('! Dec 21：20号房租未勾，标红置顶 Overdue 防漏交');
     } else if (sc === 'tasks') {
       state.topView = 'reminders';
       state.activeTab = 'tasks';
-      showToast('🤖 AI 定时任务：开关控制 + 运行结果，不与提醒混排');
+      showToast('🤖 Tasks Tab：Calo 定时任务，独立开关与运行记录');
     } else if (sc === 'calendar') {
       state.topView = 'calendar';
       state.calSelectedDay = state.simDay;
-      showToast('🗓 日历仅轻投影当日提醒，管理仍归 Reminders 列表');
+      showToast('🗓 Calendar：仅轻投影当日提醒，完整管理归 Reminders');
     }
-    syncNavUI();
+    syncNav();
     render();
   }
 
-  function syncNavUI() {
+  function syncNav() {
     document.querySelectorAll('.nav-pill').forEach(p => {
       p.classList.toggle('active', p.dataset.top === state.topView);
     });
   }
 
-  function switchTopView(view) {
-    state.topView = view;
-    syncNavUI();
+  function switchTopView(v) {
+    state.topView = v;
+    syncNav();
     render();
   }
 
-  function switchTab(tab) {
-    state.activeTab = tab;
+  function switchTab(t) {
+    state.activeTab = t;
     render();
   }
 
@@ -1335,78 +1377,73 @@
     render();
   }
 
-  function toggleReminderDone(id, ev) {
+  function toggleReminder(id, ev) {
     ev.stopPropagation();
-    const item = state.reminders.find(r => r.id === id);
-    if (!item) return;
+    const r = state.reminders.find(x => x.id === id);
+    if (!r) return;
 
-    // If repeating reminder, roll smoothly to next cycle!
-    if (item.repeat && !item.completed) {
-      if (item.id === 'r3' && item.dayNum === 20) {
-        item.dayNum = 51;
-        item.dateLabel = 'Jan 20 · 9:00 AM';
-        item.justAdded = true;
+    if (r.repeat && !r.completed) {
+      if (r.id === 'r3' && r.dayNum === 20) {
+        r.dayNum = 51;
+        r.dateLabel = 'Jan 20 · 9:00 AM';
+        r.justAdded = true;
         showToast('✓ 已完成本月房租 · 自动顺延至 Jan 20');
-      } else if (item.repeat === 'Daily') {
-        item.dayNum = state.simDay + 1;
-        item.dateLabel = `Dec ${state.simDay + 1} · 8:30 AM`;
-        item.justAdded = true;
-        showToast(`✓ 今日已完成 · 下次提醒：Dec ${state.simDay + 1} 8:30 AM`);
+      } else if (r.repeat === 'daily') {
+        r.dayNum = state.simDay + 1;
+        r.dateLabel = `Dec ${state.simDay + 1} · 8:30 AM`;
+        r.justAdded = true;
+        showToast(`✓ 今日已完成 · 下次提醒 Dec ${state.simDay + 1}`);
       } else {
-        item.completed = true;
-        showToast('✓ 已完成，已滚动到下一周期');
+        r.completed = true;
+        showToast('✓ 已完成，已滚动至下一周期');
       }
       render();
-      setTimeout(() => { item.justAdded = false; }, 1600);
+      setTimeout(() => { r.justAdded = false; }, 1500);
       return;
     }
 
-    item.completed = !item.completed;
-    showToast(item.completed ? `✓ 已完成「${item.title}」` : `已恢复「${item.title}」`);
+    r.completed = !r.completed;
+    showToast(r.completed ? `✓ Completed “${r.title}”` : `Restored “${r.title}”`);
     render();
   }
 
-  function toggleTaskEnabled(id, ev) {
+  function toggleTask(id, ev) {
     ev.stopPropagation();
     const t = state.tasks.find(x => x.id === id);
     if (!t) return;
     t.enabled = !t.enabled;
-    t.lastRun = t.enabled ? 'Active · Waiting for next run' : 'Paused by you';
+    t.lastRun = t.enabled ? 'Active · Scheduled' : 'Paused';
     t.statusColor = t.enabled ? 'var(--success)' : 'var(--n500)';
-    showToast(t.enabled ? `已开启定时任务「${t.title}」` : `已暂停定时任务`);
+    showToast(t.enabled ? `Enabled “${t.title}”` : `Paused “${t.title}”`);
     render();
   }
 
   function getFilteredReminders() {
     return state.reminders.filter(r => {
-      if (state.filter === 'me') return r.assignee === 'Alex' || r.assignee === 'Everyone';
-      if (state.filter === 'assigned') return r.createdBy === 'Alex' && r.assignee !== 'Alex';
+      if (state.filter === 'me') return r.members.includes('Alex');
+      if (state.filter === 'family') return r.members.some(m => m !== 'Alex');
       if (state.filter === 'repeating') return Boolean(r.repeat);
       return true;
     });
   }
 
-  function renderReminderRow(r, isOverdue = false) {
-    const m = MEMBERS[r.assignee] || MEMBERS.Alex;
-    const fromTag = (r.createdBy !== r.assignee && r.assignee !== 'Alex')
-      ? `<span class="tag tag-neutral">From ${r.createdBy === 'Alex' ? 'You' : r.createdBy}</span>`
-      : (r.createdBy !== 'Alex' ? `<span class="tag tag-neutral">From ${r.createdBy}</span>` : '');
-
+  function renderReminderCard(r, isOverdue = false) {
+    const showFrom = r.createdBy !== 'Alex' || (r.members.length === 1 && r.members[0] !== 'Alex');
+    const fromLabel = r.createdBy === 'Alex' ? 'From You' : `From ${r.createdBy}`;
     return `
-      <div class="rem-row ${r.completed ? 'completed' : ''} ${r.justAdded ? 'just-added' : ''}" onclick="openReminderSheet('${r.id}')">
-        <button class="check-btn ${isOverdue && !r.completed ? 'overdue' : ''} ${r.completed ? 'checked' : ''}" onclick="toggleReminderDone('${r.id}', event)" aria-label="Complete">
-          ${r.completed ? '✓' : ''}
+      <div class="calo-item-card ${isOverdue && !r.completed ? 'overdue' : ''} ${r.completed ? 'completed' : ''} ${r.justAdded ? 'just-added' : ''}" onclick="openReminderSheet('${r.id}')">
+        <button class="calo-check ${isOverdue && !r.completed ? 'overdue' : ''} ${r.completed ? 'checked' : ''}" onclick="toggleReminder('${r.id}', event)" aria-label="Complete">
+          ${r.completed ? '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#FFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4L6.4 11.6L12.8 4.8"/></svg>' : ''}
         </button>
-        <div class="rem-main">
-          <div class="rem-title">${r.title}</div>
-          <div class="rem-meta">
-            <span class="meta-time ${isOverdue && !r.completed ? 'overdue' : ''}">${isOverdue && !r.completed ? 'Overdue · ' : ''}${r.dateLabel}</span>
-            ${r.repeat ? `<span class="tag tag-brand">↻ ${r.repeat}</span>` : ''}
-            <span class="assignee-chip">
-              <span class="mini-av" style="background:${m.bg};color:${m.fg}">${m.initial}</span>
-              ${m.label}
-            </span>
-            ${fromTag}
+        <div class="item-body">
+          <div class="item-top-row">
+            <div class="item-title">${r.title}</div>
+            ${renderAvatarStack(r.members)}
+          </div>
+          <div class="item-bottom-row">
+            <span class="time-txt ${isOverdue && !r.completed ? 'overdue' : ''}">${isOverdue && !r.completed ? 'Overdue · ' : ''}${r.dateLabel}</span>
+            ${r.repeat ? `<span class="calo-tag">${r.repeat}</span>` : ''}
+            ${showFrom ? `<span class="calo-tag">${fromLabel}</span>` : ''}
           </div>
         </div>
       </div>`;
@@ -1418,33 +1455,25 @@
     const done = list.filter(r => r.completed);
 
     let html = `
-      <div class="filter-row">
-        <button class="filter-pill ${state.filter === 'all' ? 'active' : ''}" onclick="setFilter('all')">All (${state.reminders.filter(r=>!r.completed).length})</button>
-        <button class="filter-pill ${state.filter === 'me' ? 'active' : ''}" onclick="setFilter('me')">For Me</button>
-        <button class="filter-pill ${state.filter === 'assigned' ? 'active' : ''}" onclick="setFilter('assigned')">Assigned to Family</button>
-        <button class="filter-pill ${state.filter === 'repeating' ? 'active' : ''}" onclick="setFilter('repeating')">↻ Repeating</button>
+      <div class="filter-strip">
+        <button class="f-chip ${state.filter === 'all' ? 'active' : ''}" onclick="setFilter('all')">All</button>
+        <button class="f-chip ${state.filter === 'me' ? 'active' : ''}" onclick="setFilter('me')">For Me</button>
+        <button class="f-chip ${state.filter === 'family' ? 'active' : ''}" onclick="setFilter('family')">Family</button>
+        <button class="f-chip ${state.filter === 'repeating' ? 'active' : ''}" onclick="setFilter('repeating')">Repeating</button>
       </div>`;
 
     if (state.filter === 'repeating') {
-      // Fixed-order alarm-like management view!
-      if (!active.length) {
-        html += `<div class="empty-state">No repeating reminders yet.</div>`;
-      } else {
-        html += `
-          <div class="bucket">
-            <div class="bucket-header">
-              <span class="bucket-title">Fixed Repeating Rules (${active.length})</span>
-              <span class="bucket-hint">固定位置 · 方便管理</span>
-            </div>
-            <div class="bucket-card">
-              ${active.map(r => renderReminderRow(r, r.dayNum < state.simDay)).join('')}
-            </div>
-          </div>`;
-      }
+      html += `
+        <div class="sec-head">
+          <div class="sec-title">Repeating (${active.length})</div>
+          <span class="sec-sub">Fixed order</span>
+        </div>
+        <div class="card-stack">
+          ${active.length ? active.map(r => renderReminderCard(r, r.dayNum < state.simDay)).join('') : '<div class="empty-card">No repeating reminders yet.</div>'}
+        </div>`;
       return html;
     }
 
-    // Time-bucketed execution view
     const overdue = active.filter(r => r.dayNum < state.simDay).sort((a,b) => a.dayNum - b.dayNum || a.timeSort - b.timeSort);
     const today = active.filter(r => r.dayNum === state.simDay).sort((a,b) => a.timeSort - b.timeSort);
     const upcoming = active.filter(r => r.dayNum > state.simDay && r.dayNum <= 31).sort((a,b) => a.dayNum - b.dayNum || a.timeSort - b.timeSort);
@@ -1452,88 +1481,64 @@
 
     if (overdue.length) {
       html += `
-        <div class="bucket">
-          <div class="bucket-header">
-            <span class="bucket-title overdue">● Overdue (${overdue.length})</span>
-            <span class="bucket-hint">未完成置顶防遗忘</span>
-          </div>
-          <div class="bucket-card overdue-card">
-            ${overdue.map(r => renderReminderRow(r, true)).join('')}
-          </div>
-        </div>`;
+        <div class="sec-head">
+          <div class="sec-title overdue">Overdue (${overdue.length})</div>
+        </div>
+        <div class="card-stack">${overdue.map(r => renderReminderCard(r, true)).join('')}</div>`;
     }
     if (today.length) {
       html += `
-        <div class="bucket">
-          <div class="bucket-header">
-            <span class="bucket-title today">Today · Dec ${state.simDay}</span>
-            <span class="bucket-hint">${today.length} items</span>
-          </div>
-          <div class="bucket-card">
-            ${today.map(r => renderReminderRow(r, false)).join('')}
-          </div>
-        </div>`;
+        <div class="sec-head">
+          <div class="sec-title">Today, Dec ${state.simDay}</div>
+        </div>
+        <div class="card-stack">${today.map(r => renderReminderCard(r, false)).join('')}</div>`;
     }
     if (upcoming.length) {
       html += `
-        <div class="bucket">
-          <div class="bucket-header">
-            <span class="bucket-title">This Month</span>
-            <span class="bucket-hint">按触发时间顺排</span>
-          </div>
-          <div class="bucket-card">
-            ${upcoming.map(r => renderReminderRow(r, false)).join('')}
-          </div>
-        </div>`;
+        <div class="sec-head">
+          <div class="sec-title">This Month</div>
+        </div>
+        <div class="card-stack">${upcoming.map(r => renderReminderCard(r, false)).join('')}</div>`;
     }
     if (later.length) {
       html += `
-        <div class="bucket">
-          <div class="bucket-header">
-            <span class="bucket-title">Next Month &amp; Later</span>
-            <span class="bucket-hint">含已滚动循环项</span>
-          </div>
-          <div class="bucket-card">
-            ${later.map(r => renderReminderRow(r, false)).join('')}
-          </div>
-        </div>`;
+        <div class="sec-head">
+          <div class="sec-title">Next Month</div>
+        </div>
+        <div class="card-stack">${later.map(r => renderReminderCard(r, false)).join('')}</div>`;
     }
     if (done.length) {
       html += `
-        <div class="bucket">
-          <div class="bucket-header">
-            <span class="bucket-title">Completed (${done.length})</span>
-          </div>
-          <div class="bucket-card" style="opacity:0.75">
-            ${done.map(r => renderReminderRow(r, false)).join('')}
-          </div>
-        </div>`;
+        <div class="sec-head" onclick="state.completedCollapsed=!state.completedCollapsed;render()">
+          <div class="sec-title muted">completed ( ${done.length} ) ${state.completedCollapsed ? '⌄' : '⌃'}</div>
+        </div>
+        ${state.completedCollapsed ? '' : `<div class="card-stack">${done.map(r => renderReminderCard(r, false)).join('')}</div>`}`;
     }
     return html;
   }
 
   function renderTasksTab() {
     return `
-      <div class="task-intro">Calo runs these automatically on schedule and reports back to your family. Order stays fixed for easy management.</div>
-      <div class="task-list">
+      <div class="sec-head" style="margin-top:2px;">
+        <div class="sec-title">Calo Automations</div>
+        <span class="sec-sub">Fixed order</span>
+      </div>
+      <div class="card-stack">
         ${state.tasks.map(t => `
           <div class="task-card ${t.enabled ? '' : 'paused'}" onclick="openTaskSheet('${t.id}')">
-            <div class="task-top">
-              <div class="task-icon-title">
-                <div class="task-icon">${t.icon}</div>
-                <div>
-                  <div class="task-name">${t.title}</div>
-                  <div class="task-schedule">↻ ${t.schedule}</div>
-                </div>
+            <div class="task-head">
+              <div style="min-width:0;flex:1;">
+                <div class="task-title">${t.title}</div>
+                <div class="task-sub">${t.schedule}</div>
               </div>
-              <button class="calo-toggle ${t.enabled ? 'on' : ''}" onclick="toggleTaskEnabled('${t.id}', event)" aria-label="Toggle task"></button>
+              <button class="calo-switch ${t.enabled ? 'on' : ''}" onclick="toggleTask('${t.id}', event)" aria-label="Toggle automation"></button>
             </div>
-            <div class="task-run-row">
-              <span class="run-status">
-                <span class="status-dot" style="background:${t.statusColor}"></span>
+            <div class="task-footer">
+              <span class="task-run-pill">
+                <span class="s-dot" style="background:${t.statusColor}"></span>
                 <span>${t.lastRun}</span>
               </span>
-              <span style="color:var(--n500);font-weight:600;">History ›</span>
+              ${renderAvatarStack(t.members)}
             </div>
           </div>
         `).join('')}
@@ -1542,67 +1547,99 @@
 
   function renderCalendarView() {
     const days = [
-      { dow: 'Thu', dom: 18 }, { dow: 'Fri', dom: 19 }, { dow: 'Sat', dom: 20 },
-      { dow: 'Sun', dom: 21 }, { dow: 'Mon', dom: 22 }, { dow: 'Tue', dom: 23 }, { dow: 'Wed', dom: 30 }
+      { dow: 'Thu', dom: 18, past: true },
+      { dow: 'Fri', dom: 19, past: state.simDay > 19 },
+      { dow: 'Sat', dom: 20, past: state.simDay > 20 },
+      { dow: 'Sun', dom: 21, past: false },
+      { dow: 'Mon', dom: 22, past: false },
+      { dow: 'Tue', dom: 23, past: false },
+      { dow: 'Wed', dom: 30, past: false }
     ];
     const dayRems = state.reminders.filter(r => !r.completed && r.dayNum === state.calSelectedDay);
 
     return `
-      <div class="sim-date-bar">
-        <h2 class="page-heading">December</h2>
-        <span class="sim-date-chip">Calendar Projection</span>
+      <div class="cal-top-controls">
+        <div class="calo-h1">Dec <span style="font-size:13px;color:var(--n800);">▾</span></div>
+        <button class="today-black-pill" onclick="state.calSelectedDay=state.simDay;render()">↪ Today</button>
+        ${renderAvatarStack(['Alex', 'Emma', 'Sarah', 'David'], true)}
       </div>
-      <div class="cal-week-strip">
+
+      <div class="cal-week-grid">
         ${days.map(d => {
           const hasRem = state.reminders.some(r => !r.completed && r.dayNum === d.dom);
+          const isAct = state.calSelectedDay === d.dom;
           return `
-            <div class="cal-day ${state.calSelectedDay === d.dom ? 'active' : ''}" onclick="state.calSelectedDay=${d.dom};render()">
-              <div class="dow">${d.dow}</div>
-              <div class="dom">${d.dom}</div>
-              <div class="dots">
-                ${d.dom === 19 || d.dom === 21 ? '<span style="background:#A9E997"></span>' : ''}
-                ${hasRem ? '<span style="background:var(--brand)"></span>' : ''}
+            <div onclick="state.calSelectedDay=${d.dom};render()">
+              <div class="cal-col-dow ${isAct ? 'active' : ''}">${d.dow}</div>
+              <div class="cal-tile ${d.past ? 'past' : ''} ${isAct ? 'active' : ''}">
+                ${d.dom}
+                ${hasRem ? `<span class="cal-tile-dot" style="background:${d.past ? 'var(--n500)' : 'var(--brand)'}"></span>` : ''}
               </div>
             </div>`;
         }).join('')}
       </div>
 
+      <div class="sec-head" style="margin-top:0;">
+        <div class="sec-title">Dec ${state.calSelectedDay}</div>
+      </div>
+
       ${dayRems.length ? `
-        <div class="cal-proj-banner">
-          <div class="cal-proj-head">
-            <span>🔔 ${dayRems.length} Reminder${dayRems.length > 1 ? 's' : ''} on Dec ${state.calSelectedDay}</span>
-            <button class="cal-proj-link" onclick="switchTopView('reminders')">Manage all ›</button>
+        <div class="cal-rem-proj">
+          <div class="cal-rem-proj-head">
+            <span class="cal-rem-proj-label">● ${dayRems.length} Reminder${dayRems.length > 1 ? 's' : ''}</span>
+            <button class="cal-rem-manage" onclick="switchTopView('reminders')">Manage all ›</button>
           </div>
-          <div style="background:#FFF;border-radius:12px;overflow:hidden;">
-            ${dayRems.map(r => renderReminderRow(r, r.dayNum < state.simDay)).join('')}
+          <div class="card-stack">
+            ${dayRems.map(r => `
+              <div class="calo-item-card" style="background:var(--n300);padding:11px 12px;" onclick="openReminderSheet('${r.id}')">
+                <button class="calo-check ${r.dayNum < state.simDay ? 'overdue' : ''}" onclick="toggleReminder('${r.id}', event)"></button>
+                <div class="item-body">
+                  <div class="item-top-row">
+                    <div class="item-title" style="font-size:15px;">${r.title}</div>
+                    ${renderAvatarStack(r.members, true)}
+                  </div>
+                  <div class="item-bottom-row" style="margin-top:3px;">
+                    <span class="time-txt">${r.dateLabel}</span>
+                    ${r.repeat ? `<span class="calo-tag" style="background:#FFF;">${r.repeat}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
           </div>
         </div>
       ` : `
-        <div class="cal-proj-banner" style="background:var(--n200);border-color:var(--n400);">
-          <div class="cal-proj-head" style="color:var(--n600);margin-bottom:0;">
-            <span>No reminders on Dec ${state.calSelectedDay}</span>
-            <button class="cal-proj-link" onclick="switchTopView('reminders')">View all reminders ›</button>
+        <div class="cal-rem-proj" style="padding:12px 14px;">
+          <div class="cal-rem-proj-head" style="margin-bottom:0;">
+            <span class="cal-rem-proj-label" style="color:var(--n600);font-weight:500;">No reminders on Dec ${state.calSelectedDay}</span>
+            <button class="cal-rem-manage" onclick="switchTopView('reminders')">All reminders ›</button>
           </div>
         </div>
       `}
 
-      <div class="cal-section-card">
-        <div class="bucket-title" style="margin-bottom:8px;">Calendar Events · Dec ${state.calSelectedDay}</div>
-        <div class="cal-event-item">
-          <div class="cal-event-bar" style="background:#FFDD8F"></div>
-          <div>
-            <div style="font-size:14.5px;font-weight:600;color:var(--n800);">Mid-Year Review Sync</div>
-            <div style="font-size:12.5px;color:var(--n600);margin-top:2px;">10:00 – 11:00 AM · David</div>
-          </div>
+      <div class="cal-event-card" style="background:var(--m-alex-card);">
+        <div>
+          <div class="cal-ev-title">Alex late at office</div>
+          <div class="cal-ev-time">12-${state.calSelectedDay} All day</div>
         </div>
-        <div class="cal-event-item">
-          <div class="cal-event-bar" style="background:#C0C5FF"></div>
-          <div>
-            <div style="font-size:14.5px;font-weight:600;color:var(--n800);">100 Languages Exhibition</div>
-            <div style="font-size:12.5px;color:var(--n600);margin-top:2px;">12:00 – 12:30 PM · Emma &amp; Parents</div>
-          </div>
+        ${renderAvatarStack(['Alex'])}
+      </div>
+
+      <div class="cal-event-card multi-stripe">
+        <div>
+          <div class="cal-ev-title">100 Languages Exhibition</div>
+          <div class="cal-ev-time">12-${state.calSelectedDay} 12:00–12:30 PM</div>
         </div>
-      </div>`;
+        ${renderAvatarStack(['Alex', 'Emma', 'Sarah'])}
+      </div>
+
+      <div class="cal-event-card" style="background:var(--m-sarah-card);">
+        <div>
+          <div class="cal-ev-title">Emma’s soccer practice</div>
+          <div class="cal-ev-time">12-${state.calSelectedDay} 4:30–5:30 PM</div>
+        </div>
+        ${renderAvatarStack(['Emma', 'David'])}
+      </div>
+    `;
   }
 
   function render() {
@@ -1611,39 +1648,39 @@
       body.innerHTML = renderCalendarView();
       return;
     }
-    if (state.topView === 'lists') {
+    if (state.topView === 'home' || state.topView === 'lists') {
       body.innerHTML = `
-        <div class="sim-date-bar"><h2 class="page-heading">Lists</h2></div>
-        <div class="empty-state">
-          <div style="font-weight:600;color:var(--n800);margin-bottom:6px;">Shopping &amp; Packing Lists</div>
-          无具体时间触发的购物清单/打包清单留在这里；带时间触发的提醒与定时任务归属 <strong>Reminders</strong>。
+        <div class="calo-page-bar">
+          <div class="calo-h1">${state.topView === 'home' ? 'Home' : 'Lists'}</div>
+        </div>
+        <div class="empty-card">
+          ${state.topView === 'lists'
+            ? '购物清单、打包清单等<strong>无时间触发</strong>清单保留在 Lists；所有带时间触发的提醒与 AI 定时任务收口在 <strong>Reminders</strong>。'
+            : '当前演示聚焦于 <strong>Reminders &amp; Tasks</strong> 与 <strong>Calendar 投影</strong>。'}
           <div style="margin-top:14px;">
-            <button class="btn-pill btn-primary" style="padding:0 20px;height:38px;font-size:13px;" onclick="switchTopView('reminders')">返回 Reminders 原型</button>
+            <button class="calo-btn primary" style="padding:0 22px;height:40px;font-size:14px;" onclick="switchTopView('reminders')">返回 Reminders</button>
           </div>
         </div>`;
       return;
     }
 
-    const remActiveCount = state.reminders.filter(r => !r.completed).length;
-    const taskActiveCount = state.tasks.filter(t => t.enabled).length;
+    const remCount = state.reminders.filter(r => !r.completed).length;
+    const taskCount = state.tasks.filter(t => t.enabled).length;
 
     body.innerHTML = `
-      <div class="sim-date-bar">
-        <h2 class="page-heading">Reminders</h2>
-        <div class="heading-right">
-          <span class="sim-date-chip">Today: Dec ${state.simDay}</span>
-          <button class="add-circle-btn" onclick="openCreateSheet()" title="新建提醒">+</button>
-        </div>
+      <div class="calo-page-bar">
+        <div class="calo-h1">Reminders</div>
+        <span class="calo-tag" style="background:var(--n400);color:var(--n700);">Today · Dec ${state.simDay}</span>
       </div>
 
-      <div class="seg-tabs">
-        <button class="seg-tab ${state.activeTab === 'reminders' ? 'active' : ''}" onclick="switchTab('reminders')">
+      <div class="underline-tabs">
+        <button class="u-tab ${state.activeTab === 'reminders' ? 'active' : ''}" onclick="switchTab('reminders')">
           <span>Reminders</span>
-          <span class="tab-count">${remActiveCount}</span>
+          <span class="u-count">${remCount}</span>
         </button>
-        <button class="seg-tab ${state.activeTab === 'tasks' ? 'active' : ''}" onclick="switchTab('tasks')">
+        <button class="u-tab ${state.activeTab === 'tasks' ? 'active' : ''}" onclick="switchTab('tasks')">
           <span>Tasks</span>
-          <span class="tab-count">${taskActiveCount}</span>
+          <span class="u-count">${taskCount}</span>
         </button>
       </div>
 
@@ -1651,7 +1688,7 @@
     `;
   }
 
-  /* ===== SHEETS (DETAIL / EDIT / DELETE / CREATE) ===== */
+  /* ===== DETAIL & CREATE SHEETS ===== */
   function openSheet(html) {
     document.getElementById('sheetCard').innerHTML = html;
     document.getElementById('sheetBackdrop').classList.add('open');
@@ -1666,12 +1703,12 @@
   function openReminderSheet(id) {
     const r = state.reminders.find(x => x.id === id);
     if (!r) return;
-    const m = MEMBERS[r.assignee] || MEMBERS.Alex;
+    const isOverdue = r.dayNum < state.simDay && !r.completed;
     openSheet(`
       <div class="sheet-head">
         <div>
-          <span class="tag ${r.dayNum < state.simDay && !r.completed ? 'tag-error' : 'tag-brand'}" style="margin-bottom:6px;">
-            ${r.repeat ? '↻ ' + r.repeat : 'One-time reminder'}
+          <span class="calo-tag ${isOverdue ? 'error' : 'brand'}" style="margin-bottom:6px;">
+            ${isOverdue ? 'Overdue' : (r.repeat ? r.repeat : 'One-time')}
           </span>
           <div class="sheet-title">${r.title}</div>
         </div>
@@ -1680,33 +1717,36 @@
 
       <div class="sheet-group">
         <div class="sheet-kv"><span class="k">Next trigger</span><span class="v">${r.dateLabel}</span></div>
-        <div class="sheet-kv"><span class="k">Remind who</span><span class="v">${m.label}</span></div>
+        <div class="sheet-kv"><span class="k">Remind</span><span class="v">${r.members.map(k => MEMBERS[k].short).join(', ')}</span></div>
         <div class="sheet-kv"><span class="k">Created by</span><span class="v">${r.createdBy === 'Alex' ? 'You' : r.createdBy}</span></div>
         <div class="sheet-kv"><span class="k">Delivery</span><span class="v">${r.channel}</span></div>
-        <div class="sheet-kv"><span class="k">Completion rule</span><span class="v">${r.rule}</span></div>
+        <div class="sheet-kv"><span class="k">Completion</span><span class="v">${r.rule}</span></div>
       </div>
 
-      <div style="font-size:12px;font-weight:600;color:var(--n600);margin-bottom:4px;">Reassign family member:</div>
-      <div class="member-select-row">
-        ${Object.keys(MEMBERS).map(key => `
-          <button class="member-opt ${r.assignee === key ? 'selected' : ''}" onclick="reassignMember('${r.id}','${key}')">${MEMBERS[key].label}</button>
+      <div class="eyebrow-caps">REMIND WHO</div>
+      <div class="member-pick-row">
+        ${Object.keys(MEMBERS).map(k => `
+          <button class="m-pick ${r.members.includes(k) ? 'selected' : ''}" onclick="toggleMemberAssign('${r.id}','${k}')">${MEMBERS[k].short}</button>
         `).join('')}
       </div>
 
       <div class="sheet-actions">
-        <button class="btn-pill btn-danger" onclick="deleteReminder('${r.id}')">Delete</button>
-        <button class="btn-pill btn-primary" onclick="closeSheet()">Done</button>
+        <button class="calo-btn danger-link" onclick="deleteReminder('${r.id}')">Delete</button>
+        <button class="calo-btn primary" onclick="closeSheet()">Done</button>
       </div>
     `);
   }
 
-  function reassignMember(id, memberKey) {
+  function toggleMemberAssign(id, key) {
     const r = state.reminders.find(x => x.id === id);
     if (!r) return;
-    r.assignee = memberKey;
-    r.rule = memberKey === 'Everyone' ? 'Any 1 family member completes' : (memberKey === 'Alex' ? 'Personal' : `${memberKey} completes`);
-    r.channel = memberKey === 'Everyone' ? 'All family phones + Calo Hub' : (memberKey === 'Alex' ? 'Your phone' : `${memberKey}'s phone & Calo Hub`);
-    showToast(`已将提醒对象切换为 ${MEMBERS[memberKey].label}`);
+    if (r.members.includes(key)) {
+      if (r.members.length > 1) r.members = r.members.filter(m => m !== key);
+    } else {
+      r.members.push(key);
+    }
+    r.rule = r.members.length > 1 ? 'Any 1 family member completes' : (r.members[0] === 'Alex' ? 'Personal' : `${r.members[0]} completes`);
+    r.channel = r.members.length > 1 ? 'Selected phones + Calo Hub' : (r.members[0] === 'Alex' ? 'Your phone' : `${r.members[0]}'s phone & Calo Hub`);
     render();
     openReminderSheet(id);
   }
@@ -1714,7 +1754,7 @@
   function deleteReminder(id) {
     state.reminders = state.reminders.filter(x => x.id !== id);
     closeSheet();
-    showToast('已删除提醒');
+    showToast('Reminder deleted');
     render();
   }
 
@@ -1724,40 +1764,40 @@
     openSheet(`
       <div class="sheet-head">
         <div>
-          <span class="tag ${t.enabled ? 'tag-success' : 'tag-neutral'}" style="margin-bottom:6px;">
-            ${t.enabled ? '● Active Automation' : 'Paused'}
+          <span class="calo-tag ${t.enabled ? 'success' : ''}" style="margin-bottom:6px;">
+            ${t.enabled ? 'Active' : 'Paused'}
           </span>
-          <div class="sheet-title">${t.icon} ${t.title}</div>
+          <div class="sheet-title">${t.title}</div>
         </div>
         <button class="sheet-close" onclick="closeSheet()">✕</button>
       </div>
 
       <div class="sheet-group">
         <div class="sheet-kv"><span class="k">Schedule</span><span class="v">${t.schedule}</span></div>
-        <div class="sheet-kv"><span class="k">Handled by</span><span class="v">Calo AI</span></div>
+        <div class="sheet-kv"><span class="k">Notify</span><span class="v">${t.members.map(k => MEMBERS[k].short).join(', ')}</span></div>
       </div>
 
-      <div style="font-size:12px;font-weight:700;color:var(--n600);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">Instruction</div>
-      <div style="font-size:13.5px;color:var(--n700);line-height:1.5;background:var(--n300);padding:12px;border-radius:14px;margin-bottom:14px;">
+      <div class="eyebrow-caps">INSTRUCTION</div>
+      <div style="font-size:14px;line-height:20px;color:var(--n700);background:var(--n300);padding:12px 14px;border-radius:14px;">
         “${t.prompt}”
       </div>
 
-      <div style="font-size:12px;font-weight:700;color:var(--n600);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">Recent Runs</div>
-      <div class="run-timeline">
+      <div class="eyebrow-caps">RECENT RUNS</div>
+      <div>
         ${t.runs.map(run => `
-          <div class="run-step">
-            <div class="run-step-dot">✓</div>
+          <div class="run-row">
+            <div class="run-ring">✓</div>
             <div>
-              <div style="font-size:12px;font-weight:600;color:var(--n600);">${run.date}</div>
-              <div style="font-size:13px;color:var(--n800);line-height:1.45;margin-top:2px;">${run.text}</div>
+              <div style="font-size:13.5px;color:var(--n800);line-height:19px;">${run.text}</div>
+              <div style="font-size:12px;color:var(--n600);margin-top:2px;">${run.date}</div>
             </div>
           </div>
         `).join('')}
       </div>
 
       <div class="sheet-actions">
-        <button class="btn-pill btn-danger" onclick="deleteTask('${t.id}')">Delete</button>
-        <button class="btn-pill btn-primary" onclick="closeSheet()">Done</button>
+        <button class="calo-btn danger-link" onclick="deleteTask('${t.id}')">Delete</button>
+        <button class="calo-btn primary" onclick="closeSheet()">Done</button>
       </div>
     `);
   }
@@ -1765,7 +1805,7 @@
   function deleteTask(id) {
     state.tasks = state.tasks.filter(x => x.id !== id);
     closeSheet();
-    showToast('已删除定时任务');
+    showToast('Task deleted');
     render();
   }
 
@@ -1773,80 +1813,76 @@
     openSheet(`
       <div class="sheet-head">
         <div>
-          <span class="tag tag-brand" style="margin-bottom:6px;">Quick Add</span>
-          <div class="sheet-title">New Reminder or Task</div>
+          <span class="calo-tag brand" style="margin-bottom:6px;">Voice / Quick Add</span>
+          <div class="sheet-title">Add via Calo</div>
         </div>
         <button class="sheet-close" onclick="closeSheet()">✕</button>
       </div>
-      <div style="font-size:13px;color:var(--n600);margin-bottom:14px;line-height:1.5;">
-        在真实产品里用户通常直接对 Calo 语音说出需求，Calo 自动判断归类到 <strong>Reminders</strong> 或 <strong>Tasks</strong>：
+      <div style="font-size:14px;color:var(--n600);line-height:20px;margin-bottom:14px;">
+        对着 Calo 说话后，系统自动判断归类到 <strong>Reminders（人做）</strong> 或 <strong>Tasks（Calo 自动做）</strong>：
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;">
-        <button class="scenario-btn" onclick="quickAddSample('family_rem')">
+        <button class="sc-btn" onclick="quickAdd('family_rem')">
           <div>
-            <div class="sc-title">🎙 “提醒 David 明天 6 点买牛奶”</div>
-            <div class="sc-sub">自动创建多人提醒 → 归入 Reminders（For David）</div>
+            <div class="sc-t">🎙 “Remind David to buy milk tomorrow at 6 PM”</div>
+            <div class="sc-s">归入 Reminders · 自动关联 David 头像</div>
           </div>
-          <span class="sc-badge">+ 添加</span>
+          <span class="sc-tag">+ Add</span>
         </button>
-        <button class="scenario-btn" onclick="quickAddSample('ai_task')">
+        <button class="sc-btn" onclick="quickAdd('ai_task')">
           <div>
-            <div class="sc-title">🎙 “每周一早上 8 点帮我汇总 Emma 本周学校邮件”</div>
-            <div class="sc-sub">自动创建 AI 定时任务 → 归入 Tasks Tab</div>
+            <div class="sc-t">🎙 “Summarize Emma’s school emails every Monday 8 AM”</div>
+            <div class="sc-s">归入 Tasks · 自动开启周期运行开关</div>
           </div>
-          <span class="sc-badge">+ 添加</span>
+          <span class="sc-tag">+ Add</span>
         </button>
       </div>
     `);
   }
 
-  function triggerVoiceAdd() {
-    openCreateSheet();
-  }
-
-  function quickAddSample(kind) {
+  function quickAdd(kind) {
     closeSheet();
     if (kind === 'family_rem') {
       const nextDay = state.simDay + 1;
       state.topView = 'reminders';
       state.activeTab = 'reminders';
       state.filter = 'all';
-      const newRem = {
+      const item = {
         id: 'r_' + Date.now(),
         title: 'Buy milk on the way home',
         dayNum: nextDay,
         dateLabel: `Dec ${nextDay} · 6:00 PM`,
         timeSort: 1800,
         repeat: null,
-        assignee: 'David',
+        members: ['David'],
         createdBy: 'Alex',
         rule: 'David completes',
         channel: "David's phone & Calo Hub",
         completed: false,
         justAdded: true
       };
-      state.reminders.push(newRem);
-      syncNavUI();
+      state.reminders.push(item);
+      syncNav();
       render();
-      showToast(`🎙 已为 David 创建提醒（Dec ${nextDay} 6:00 PM）`);
-      setTimeout(() => { newRem.justAdded = false; }, 1600);
+      showToast(`🎙 Added reminder for David (Dec ${nextDay} 6:00 PM)`);
+      setTimeout(() => { item.justAdded = false; }, 1500);
     } else {
       state.topView = 'reminders';
       state.activeTab = 'tasks';
       state.tasks.unshift({
         id: 't_' + Date.now(),
-        icon: '📬',
         title: 'Weekly summary of Emma’s school emails',
-        schedule: 'Every Monday · 8:00 AM',
+        schedule: 'Every Mon · 8:00 AM',
+        members: ['Alex', 'Sarah'],
         enabled: true,
-        lastRun: 'Just created · Next run Mon 8:00 AM',
+        lastRun: 'Scheduled · Next Mon 8:00 AM',
         statusColor: 'var(--success)',
-        prompt: 'Every Monday at 8:00 AM, review all school emails for Emma and highlight deadlines or forms.',
-        runs: [{ date: 'Scheduled', text: 'First run scheduled for next Monday at 8:00 AM.' }]
+        prompt: 'Every Monday at 8:00 AM, summarize all new school emails for Emma and highlight action items.',
+        runs: [{ date: 'Scheduled', text: 'First run scheduled for Monday at 8:00 AM.' }]
       });
-      syncNavUI();
+      syncNav();
       render();
-      showToast('🤖 已自动归类并添加到 Tasks（AI 定时任务）');
+      showToast('🤖 Added to Tasks (Calo Automations)');
     }
   }
 
